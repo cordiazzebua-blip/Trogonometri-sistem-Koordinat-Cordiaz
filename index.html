@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miseri Aprilina Cordiaz Zebua - Trigonometri Interaktif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            voidbg: '#090b10',
+            surface: '#111520',
+            elevated: '#181e2e',
+            gold: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+            royal: {
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#6366f1',
+            },
+            ice: {
+              300: '#93c5fd',
+              400: '#60a5fa',
+            },
+            mint: {
+              300: '#6ee7b7',
+              400: '#34d399',
+            },
+            coral: {
+              300: '#fda4af',
+              400: '#fb7185',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar & Visual Styling */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262f45;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #eab308;
+    }
+
+    body {
+      background-color: #090b10;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: linear-gradient(155deg, rgba(24, 30, 46, 0.92), rgba(17, 21, 32, 0.96));
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .gold-formula-card {
+      background: linear-gradient(145deg, rgba(24, 30, 46, 0.95), rgba(14, 17, 27, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gold-formula-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .fade-in {
+      animation: fadeInAnim 0.28s ease-out;
+    }
+
+    @keyframes fadeInAnim {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    input[type="range"] {
+      accent-color: #fbbf24;
+    }
+
+    /* Fullscreen presentation adjustments */
+    #presentation-stage:fullscreen {
+      padding: 2rem;
+      background: #090b10;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* MathJax Equation Styling - Preserves Exact Theme */
+    mjx-container {
+      color: inherit !important;
+      font-size: 105% !important;
+    }
+    .gold-formula-card mjx-container {
+      font-size: 108% !important;
+    }
+  </style>
+  <!-- MathJax v3 for Professional Equation Math Rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gold-400/25 selection:text-gold-300">
+
+  <!-- ========================================================= -->
+  <!-- TOP HEADER & 4-TAB NAVIGATION                             -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-50 bg-voidbg/90 backdrop-blur-lg border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <!-- Brand & Student Identity -->
+      <div class="flex items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 via-royal-500 to-royal-600 flex items-center justify-center text-voidbg font-serif font-bold text-xl shadow-lg shrink-0">
+            θ
+          </div>
+          <div>
+            <h1 class="font-serif text-base sm:text-xl font-bold text-slate-100 leading-tight">
+              Miseri Aprilina Cordiaz Zebua <span class="text-gold-400 font-normal">- Trigonometri Interaktif</span>
+            </h1>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] sm:text-xs text-slate-400 mt-0.5">
+              <span>Nama: <strong class="text-gold-300 font-medium">Miseri Aprilina Cordiaz Zebua</strong></span>
+              <span class="text-slate-600">•</span>
+              <span>Kelas: <strong class="text-royal-300 font-mono">TIF-A1</strong></span>
+              <span class="text-slate-600">•</span>
+              <span>NIM: <strong class="text-ice-300 font-mono">232601049</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-1.5 bg-surface p-1.5 rounded-2xl border border-slate-800 overflow-x-auto">
+        <button onclick="switchTab('materi')" id="tab-materi"
+          class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-gradient-to-r from-gold-400/20 to-royal-500/20 text-gold-300 border border-gold-400/40 shadow-sm">
+          📘 Materi &amp; Rumus
+        </button>
+        <button onclick="switchTab('slide')" id="tab-slide"
+          class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-elevated/60 transition-all whitespace-nowrap border border-transparent">
+          🖥️ Slide PPT
+        </button>
+        <button onclick="switchTab('lab')" id="tab-lab"
+          class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-elevated/60 transition-all whitespace-nowrap border border-transparent">
+          🧪 Lab Kalkulator
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-kuis"
+          class="main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-elevated/60 transition-all whitespace-nowrap border border-transparent">
+          🎯 Kuis Interaktif
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT AREA                                         -->
+  <!-- ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ======================================================= -->
+    <!-- TAB 1: MATERI & RUMUS (DEFAULT ACTIVE ON LOAD)          -->
+    <!-- ======================================================= -->
+    <section id="view-materi" class="space-y-6 fade-in">
+      <!-- Hero Summary Card -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-royal-500/15 text-royal-300 border border-royal-400/30">
+            <span>Kurikulum Lengkap Bab 1 – Bab 10</span>
+            <span>•</span>
+            <span class="text-gold-300">Referensi: Buku Trigonometri — Fadrik Adi Fahrudin, M.Pd.</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-100 leading-tight">
+            Materi &amp; Rumus Lengkap <span class="text-gold-400">Trigonometri</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Ringkasan materi terstruktur mulai dari <strong>Bab 1 (Pengukuran Sudut)</strong> hingga <strong>Bab 10 (Penerapan Trigonometri dalam Kehidupan Sehari-hari)</strong>, lengkap dengan definisi, rumus-rumus utama, serta contoh soal dan pembahasan langkah demi langkah.
+          </p>
+        </div>
+
+        <!-- Student Identity Summary Badge -->
+        <div class="bg-voidbg/85 border border-gold-400/30 rounded-2xl p-4 sm:p-5 shrink-0 space-y-1.5 min-w-[250px]">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-gold-400">Identitas Penyusun</p>
+          <p class="text-sm font-bold text-slate-100">Miseri Aprilina Cordiaz Zebua</p>
+          <div class="flex items-center justify-between text-xs text-slate-300 pt-1 border-t border-slate-800/80">
+            <span>Kelas: <strong class="font-mono text-royal-300">TIF-A1</strong></span>
+            <span>NIM: <strong class="font-mono text-ice-300">232601049</strong></span>
+          </div>
+          <div class="pt-2 flex gap-2">
+            <button onclick="switchTab('slide')" class="flex-1 py-2 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-voidbg font-semibold text-xs transition">
+              Buka Slide PPT
+            </button>
+            <button onclick="switchTab('kuis')" class="flex-1 py-2 px-3 rounded-xl bg-royal-600/30 hover:bg-royal-600/45 text-royal-300 border border-royal-400/30 font-semibold text-xs transition">
+              Mulai Kuis
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Selector Bar (Bab 1 to Bab 10) -->
+      <div class="bg-surface border border-slate-800/90 rounded-2xl p-3">
+        <div id="materi-pills" class="flex gap-2 overflow-x-auto pb-1">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Selected Chapter Detail Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 Columns: Definisi, Tabel Sudut Istimewa (Bab 2), Rumus Utama -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="glass-card rounded-2xl p-6 sm:p-7 space-y-6">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+              <div>
+                <span id="m-bab-tag" class="font-mono text-xs uppercase tracking-wider font-bold text-gold-400">BAB 1</span>
+                <h3 id="m-bab-title" class="font-serif text-xl sm:text-2xl font-bold text-slate-100 mt-1">
+                  Pengukuran Sudut
+                </h3>
+              </div>
+              <div id="m-bab-badge" class="w-11 h-11 rounded-xl bg-voidbg border border-gold-400/35 flex items-center justify-center font-mono text-sm font-bold text-gold-300 shrink-0">
+                01
+              </div>
+            </div>
+
+            <!-- Definisi / Ringkasan -->
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-royal-300">Definisi &amp; Konsep Inti</h4>
+              <p id="m-bab-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Sudut Istimewa Table (Shown on Bab 2) -->
+            <div id="m-special-table" class="hidden space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-mint-300">Tabel Nilai Sudut-Sudut Istimewa (0° – 90°)</h4>
+                <span class="text-[11px] font-mono text-slate-400">6 Fungsi • Kuadran I</span>
+              </div>
+              <div class="overflow-x-auto rounded-xl border border-slate-800">
+                <table class="w-full text-xs sm:text-sm font-mono text-center">
+                  <thead class="bg-elevated text-gold-300 border-b border-slate-800">
+                    <tr>
+                      <th class="py-2.5 px-3 text-left">Fungsi</th>
+                      <th class="py-2.5 px-3">0°</th>
+                      <th class="py-2.5 px-3">30°</th>
+                      <th class="py-2.5 px-3">45°</th>
+                      <th class="py-2.5 px-3">60°</th>
+                      <th class="py-2.5 px-3">90°</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/70 bg-voidbg/70 text-slate-200">
+                    <tr>
+                      <td class="py-2.5 px-3 text-left font-bold text-ice-300">\(\sin \theta\)</td>
+                      <td>\(0\)</td><td>\(\frac{1}{2}\)</td><td>\(\frac{1}{2}\sqrt{2}\)</td><td>\(\frac{1}{2}\sqrt{3}\)</td><td>\(1\)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 text-left font-bold text-mint-300">\(\cos \theta\)</td>
+                      <td>\(1\)</td><td>\(\frac{1}{2}\sqrt{3}\)</td><td>\(\frac{1}{2}\sqrt{2}\)</td><td>\(\frac{1}{2}\)</td><td>\(0\)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 text-left font-bold text-gold-300">\(\tan \theta\)</td>
+                      <td>\(0\)</td><td>\(\frac{1}{3}\sqrt{3}\)</td><td>\(1\)</td><td>\(\sqrt{3}\)</td><td class="text-coral-300 font-bold">\(\infty\)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 text-left font-bold text-royal-300">\(\csc \theta\) (cosecan)</td>
+                      <td class="text-coral-300 font-bold">\(\infty\)</td><td>\(2\)</td><td>\(\sqrt{2}\)</td><td>\(\frac{2}{3}\sqrt{3}\)</td><td>\(1\)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 text-left font-bold text-ice-300">\(\sec \theta\) (secan)</td>
+                      <td>\(1\)</td><td>\(\frac{2}{3}\sqrt{3}\)</td><td>\(\sqrt{2}\)</td><td>\(2\)</td><td class="text-coral-300 font-bold">\(\infty\)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 text-left font-bold text-mint-300">\(\cot \theta\) (cotangen)</td>
+                      <td class="text-coral-300 font-bold">\(\infty\)</td><td>\(\sqrt{3}\)</td><td>\(1\)</td><td>\(\frac{1}{3}\sqrt{3}\)</td><td>\(0\)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Rumus Utama -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400">Rumus Utama</h4>
+              <div id="m-bab-formulas" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Contoh Soal & Pembahasan Langkah demi Langkah -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-mint-300">Latihan Terbimbing</span>
+                <h4 class="font-serif text-xl font-bold text-slate-100 mt-0.5">Contoh Soal &amp; Pembahasan</h4>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-mint-300/15 text-mint-300 border border-mint-300/30 text-xs font-mono">
+                Langkah-demi-Langkah
+              </span>
+            </div>
+
+            <div id="m-bab-examples" class="space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Overview Grid of All 10 Chapters -->
+      <div class="bg-surface border border-slate-800/90 rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-100">Peta Ringkas Seluruh Bab (Bab 1 – Bab 10)</h3>
+            <p class="text-xs text-slate-400">Klik kartu bab mana saja untuk langsung memuat materi, rumus, dan contoh soalnya.</p>
+          </div>
+          <span class="text-xs font-mono text-gold-300">10 Bab Lengkap</span>
+        </div>
+        <div id="all-chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 2: SLIDE PPT (INTERACTIVE PRESENTATION MODE)        -->
+    <!-- ======================================================= -->
+    <section id="view-slide" class="hidden space-y-5 fade-in">
+      <!-- Top Slide Controls & Jump Bar -->
+      <div class="bg-surface border border-slate-800 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-xl bg-gold-400/15 text-gold-300 border border-gold-400/30 font-mono text-xs font-bold" id="slide-counter">
+            SLIDE 1 / 10
+          </span>
+          <span class="text-xs text-slate-400 hidden sm:inline">Gunakan tombol panah (&larr; / &rarr;) pada keyboard atau tombol di bawah</span>
+        </div>
+
+        <!-- Quick Jump Pills per Bab -->
+        <div id="slide-jump-pills" class="flex gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <!-- Populated dynamically -->
+        </div>
+
+        <button onclick="toggleSlideFullscreen()" class="px-3.5 py-2 rounded-xl bg-elevated hover:bg-slate-700/70 text-gold-300 border border-gold-400/30 text-xs font-semibold transition shrink-0 self-start lg:self-auto">
+          ⛶ Fullscreen
+        </button>
+      </div>
+
+      <!-- Presentation Stage -->
+      <div id="presentation-stage" class="glass-card rounded-3xl p-6 sm:p-10 min-h-[460px] flex flex-col justify-between relative overflow-hidden">
+        <!-- Decorative Background Glow -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-royal-500/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-gold-400/10 blur-3xl"></div>
+
+        <!-- Slide Header -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/90 pb-4">
+          <div>
+            <p id="slide-kicker" class="font-mono text-xs uppercase tracking-widest text-gold-400 font-bold">
+              BAB 1 • PENGUKURAN SUDUT
+            </p>
+            <h2 id="slide-heading" class="font-serif text-2xl sm:text-4xl font-bold text-slate-100 mt-1">
+              Miseri Aprilina Cordiaz Zebua — Trigonometri Interaktif
+            </h2>
+          </div>
+          <div class="text-right font-mono text-xs text-slate-400 bg-voidbg/80 px-3.5 py-2 rounded-xl border border-slate-800">
+            <div class="text-gold-300 font-semibold">Miseri Aprilina Cordiaz Zebua</div>
+            <div>Kelas: TIF-A1 • NIM: 232601049</div>
+          </div>
+        </div>
+
+        <!-- Slide Body -->
+        <div id="slide-body" class="relative z-10 my-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Slide Footer (Identity & Book Reference) -->
+        <div class="relative z-10 pt-4 border-t border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-gold-400 font-semibold">Miseri Aprilina Cordiaz Zebua</span>
+            <span>|</span>
+            <span class="font-mono text-royal-300">Kelas: TIF-A1</span>
+            <span>|</span>
+            <span class="font-mono text-ice-300">NIM: 232601049</span>
+          </div>
+          <div class="text-slate-400">
+            Referensi: Buku <em>Trigonometri</em> — Fadrik Adi Fahrudin, M.Pd.
+          </div>
+        </div>
+      </div>
+
+      <!-- Prev / Next Navigation Buttons -->
+      <div class="flex items-center justify-between gap-4">
+        <button onclick="prevSlide()" id="btn-prev-slide"
+          class="px-5 py-3 rounded-xl bg-surface hover:bg-elevated border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition flex items-center gap-2">
+          &larr; Slide Sebelumnya
+        </button>
+
+        <div class="flex items-center gap-1.5" id="slide-dots">
+          <!-- Populated dynamically -->
+        </div>
+
+        <button onclick="nextSlide()" id="btn-next-slide"
+          class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-voidbg font-bold text-xs sm:text-sm transition shadow-lg flex items-center gap-2">
+          Slide Berikutnya &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 3: LAB KALKULATOR (5 INTERACTIVE SIMULATIONS)       -->
+    <!-- ======================================================= -->
+    <section id="view-lab" class="hidden space-y-8 fade-in">
+      <!-- Lab Banner -->
+      <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-royal-300 font-bold">Laboratorium Komputasi &amp; Visualisasi</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
+            5 Simulasi &amp; Kalkulator Interaktif Trigonometri
+          </h2>
+          <p class="text-sm text-slate-300 mt-1">
+            Mencakup Bab 1, Bab 3, Bab 5, Bab 6, dan Bab 10 dengan perhitungan instan serta visualisasi kanvas responsif.
+          </p>
+        </div>
+        <div class="text-xs font-mono text-gold-300 bg-voidbg/80 px-4 py-2.5 rounded-xl border border-gold-400/25 shrink-0">
+          Miseri Aprilina Cordiaz Zebua • TIF-A1 • 232601049
+        </div>
+      </div>
+
+      <!-- SIM 1: Konverter Derajat <-> Radian & DMS (Bab 1) -->
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="font-mono text-xs font-bold text-gold-400 uppercase">Simulasi 1 • Bab 1 (Pengukuran Sudut)</span>
+            <h3 class="font-serif text-xl font-bold text-slate-100 mt-0.5">Konverter Derajat (&deg;) &harr; Radian (rad) &amp; DMS (&deg; &prime; &Prime;)</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setQuickAngle(30)" class="px-2.5 py-1 rounded-lg bg-voidbg hover:bg-elevated border border-slate-700 font-mono text-xs text-gold-300">30&deg;</button>
+            <button onclick="setQuickAngle(45)" class="px-2.5 py-1 rounded-lg bg-voidbg hover:bg-elevated border border-slate-700 font-mono text-xs text-gold-300">45&deg;</button>
+            <button onclick="setQuickAngle(60)" class="px-2.5 py-1 rounded-lg bg-voidbg hover:bg-elevated border border-slate-700 font-mono text-xs text-gold-300">60&deg;</button>
+            <button onclick="setQuickAngle(90)" class="px-2.5 py-1 rounded-lg bg-voidbg hover:bg-elevated border border-slate-700 font-mono text-xs text-gold-300">90&deg;</button>
+            <button onclick="setQuickAngle(180)" class="px-2.5 py-1 rounded-lg bg-voidbg hover:bg-elevated border border-slate-700 font-mono text-xs text-gold-300">180&deg;</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-voidbg/80 border border-slate-800 rounded-xl p-4 space-y-2">
+            <label for="sim1-deg" class="block text-xs font-semibold uppercase tracking-wider text-gold-300">Sudut Derajat (&deg;)</label>
+            <input type="number" id="sim1-deg" value="60" step="any" oninput="convertFromDeg()"
+              class="w-full bg-surface border border-slate-700 focus:border-gold-400 rounded-xl px-3.5 py-2.5 font-mono text-base text-slate-100 outline-none" />
+            <p class="text-[11px] text-slate-400">\(1\text{ putaran penuh} = 360^\circ = 2\pi\text{ rad}\)</p>
+          </div>
+
+          <div class="bg-voidbg/80 border border-slate-800 rounded-xl p-4 space-y-2">
+            <label for="sim1-rad" class="block text-xs font-semibold uppercase tracking-wider text-royal-300">Sudut Radian (rad)</label>
+            <input type="number" id="sim1-rad" value="1.0472" step="any" oninput="convertFromRad()"
+              class="w-full bg-surface border border-slate-700 focus:border-royal-400 rounded-xl px-3.5 py-2.5 font-mono text-base text-slate-100 outline-none" />
+            <p id="sim1-pi-fraction" class="text-[11px] font-mono text-mint-300">Bentuk &pi;: &pi;/3 rad</p>
+          </div>
+
+          <div class="bg-voidbg/80 border border-slate-800 rounded-xl p-4 space-y-2">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-ice-300">Format DMS (Derajat, Menit, Detik)</span>
+            <p id="sim1-dms" class="font-mono text-lg font-bold text-slate-100 pt-1">60&deg; 00&prime; 00.0&Prime;</p>
+            <p class="text-[11px] text-slate-400">\(1^\circ = 60'\text{ (menit)} \; ; \; 1' = 60''\text{ (detik)}\)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIM 2: Grafik 6 Fungsi Trigonometri (Bab 3) -->
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <span class="font-mono text-xs font-bold text-royal-300 uppercase">Simulasi 2 • Bab 3 (Grafik Fungsi Trigonometri)</span>
+            <h3 class="font-serif text-xl font-bold text-slate-100 mt-0.5">Grafik 6 Fungsi Trigonometri (sin, cos, tan, csc, sec, cot)</h3>
+          </div>
+          <div class="flex items-center gap-1.5 bg-voidbg p-1 rounded-xl border border-slate-800 self-start">
+            <button onclick="setSim2Unit('deg')" id="sim2-unit-deg" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-400 text-voidbg transition">Derajat (&deg;)</button>
+            <button onclick="setSim2Unit('rad')" id="sim2-unit-rad" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition">Radian (&pi;)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 bg-voidbg/75 border border-slate-800 rounded-2xl p-4 space-y-4">
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Fungsi Trigonometri</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="setSim2Func('sin')" data-s2fn="sin" class="s2-fn-btn py-2 rounded-xl font-mono text-xs font-bold border border-gold-400/50 bg-gold-400/20 text-gold-300">sin(x)</button>
+                <button onclick="setSim2Func('cos')" data-s2fn="cos" class="s2-fn-btn py-2 rounded-xl font-mono text-xs font-bold border border-slate-700 bg-surface text-slate-300">cos(x)</button>
+                <button onclick="setSim2Func('tan')" data-s2fn="tan" class="s2-fn-btn py-2 rounded-xl font-mono text-xs font-bold border border-slate-700 bg-surface text-slate-300">tan(x)</button>
+                <button onclick="setSim2Func('csc')" data-s2fn="csc" class="s2-fn-btn py-2 rounded-xl font-mono text-xs font-bold border border-slate-700 bg-surface text-slate-300">csc(x)</button>
+                <button onclick="setSim2Func('sec')" data-s2fn="sec" class="s2-fn-btn py-2 rounded-xl font-mono text-xs font-bold border border-slate-700 bg-surface text-slate-300">sec(x)</button>
+                <button onclick="setSim2Func('cot')" data-s2fn="cot" class="s2-fn-btn py-2 rounded-xl font-mono text-xs font-bold border border-slate-700 bg-surface text-slate-300">cot(x)</button>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Amplitudo / Faktor Skala (A)</span>
+                <span id="sim2-amp-val" class="font-mono font-bold text-gold-300">1.0</span>
+              </div>
+              <input type="range" id="sim2-amp" min="0.5" max="3" step="0.5" value="1" oninput="updateSim2Graph()" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Frekuensi Sudut (k)</span>
+                <span id="sim2-freq-val" class="font-mono font-bold text-royal-300">1.0</span>
+              </div>
+              <input type="range" id="sim2-freq" min="0.5" max="4" step="0.5" value="1" oninput="updateSim2Graph()" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="gold-formula-card rounded-xl p-3.5 space-y-1.5">
+              <p id="sim2-eq" class="font-mono text-sm font-bold text-gold-300">y = 1 &middot; sin(1x)</p>
+              <p id="sim2-info" class="font-mono text-xs text-slate-300">Periode: 360&deg; (2&pi; rad)</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 bg-voidbg border border-slate-800 rounded-2xl p-3">
+            <div class="relative w-full h-72 sm:h-80">
+              <canvas id="sim2Canvas" class="w-full h-full block rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIM 3 & SIM 4 Row: Dalil Segitiga (Bab 5) & Konverter Kartesius-Kutub (Bab 6) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- SIM 3: Kalkulator Dalil Segitiga (Bab 5) -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 flex flex-col">
+          <div class="border-b border-slate-800 pb-3">
+            <span class="font-mono text-xs font-bold text-mint-300 uppercase">Simulasi 3 &bull; Bab 5 (Dalil-Dalil Segitiga)</span>
+            <h3 class="font-serif text-xl font-bold text-slate-100 mt-0.5">Kalkulator Aturan Sinus, Cosinus &amp; Luas</h3>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 bg-voidbg p-1 rounded-xl border border-slate-800">
+            <button onclick="setSim3Mode('sas')" id="sim3-btn-sas" class="py-1.5 rounded-lg text-xs font-semibold bg-mint-300 text-voidbg transition">Sisi-Sudut-Sisi (b, &ang;A, c)</button>
+            <button onclick="setSim3Mode('asa')" id="sim3-btn-asa" class="py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition">Sudut-Sisi-Sudut (&ang;A, c, &ang;B)</button>
+          </div>
+
+          <div id="sim3-inputs-sas" class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Sisi b</label>
+              <input type="number" id="sim3-b" value="8" min="0.1" step="any" oninput="calculateSim3()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Sudut A (&deg;)</label>
+              <input type="number" id="sim3-A" value="60" min="1" max="178" step="any" oninput="calculateSim3()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Sisi c</label>
+              <input type="number" id="sim3-c" value="10" min="0.1" step="any" oninput="calculateSim3()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+          </div>
+
+          <div id="sim3-inputs-asa" class="hidden grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Sudut A (&deg;)</label>
+              <input type="number" id="sim3-asa-A" value="30" min="1" max="170" step="any" oninput="calculateSim3()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Sisi c</label>
+              <input type="number" id="sim3-asa-c" value="12" min="0.1" step="any" oninput="calculateSim3()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Sudut B (&deg;)</label>
+              <input type="number" id="sim3-asa-B" value="45" min="1" max="170" step="any" oninput="calculateSim3()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+          </div>
+
+          <div class="bg-voidbg/85 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-mono">
+            <div class="flex justify-between text-slate-300">
+              <span>Sisi (a, b, c):</span>
+              <span id="sim3-res-sides" class="text-gold-300 font-bold">-</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Sudut (&ang;A, &ang;B, &ang;C):</span>
+              <span id="sim3-res-angles" class="text-royal-300 font-bold">-</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Luas Segitiga:</span>
+              <span id="sim3-res-area" class="text-mint-300 font-bold">-</span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-48 bg-voidbg border border-slate-800 rounded-xl overflow-hidden mt-auto">
+            <canvas id="sim3Canvas" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <!-- SIM 4: Konverter Kartesius <-> Kutub (Bab 6) -->
+        <div class="glass-card rounded-2xl p-6 space-y-4 flex flex-col">
+          <div class="border-b border-slate-800 pb-3">
+            <span class="font-mono text-xs font-bold text-ice-300 uppercase">Simulasi 4 &bull; Bab 6 (Koordinat Kartesius &amp; Kutub)</span>
+            <h3 class="font-serif text-xl font-bold text-slate-100 mt-0.5">Konverter Kartesius (x, y) &harr; Kutub (r, &alpha;)</h3>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 bg-voidbg p-1 rounded-xl border border-slate-800">
+            <button onclick="setSim4Mode('cart2pol')" id="sim4-btn-c2p" class="py-1.5 rounded-lg text-xs font-semibold bg-ice-300 text-voidbg transition">(x, y) &rarr; (r, &alpha;)</button>
+            <button onclick="setSim4Mode('pol2cart')" id="sim4-btn-p2c" class="py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition">(r, &alpha;) &rarr; (x, y)</button>
+          </div>
+
+          <div id="sim4-inputs-c2p" class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Koordinat x</label>
+              <input type="number" id="sim4-x" value="-3" step="any" oninput="calculateSim4()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Koordinat y</label>
+              <input type="number" id="sim4-y" value="3" step="any" oninput="calculateSim4()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+          </div>
+
+          <div id="sim4-inputs-p2c" class="hidden grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Jari-jari r (&ge; 0)</label>
+              <input type="number" id="sim4-r" value="6" min="0" step="any" oninput="calculateSim4()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Sudut &alpha; (&deg;)</label>
+              <input type="number" id="sim4-alpha" value="120" step="any" oninput="calculateSim4()" class="w-full bg-voidbg border border-slate-700 rounded-xl px-3 py-2 font-mono text-sm text-slate-100 outline-none" />
+            </div>
+          </div>
+
+          <div class="bg-voidbg/85 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-mono">
+            <div class="flex justify-between text-slate-300">
+              <span>Kartesius (x, y):</span>
+              <span id="sim4-res-cart" class="text-ice-300 font-bold">-</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Kutub (r, &alpha;):</span>
+              <span id="sim4-res-polar" class="text-gold-300 font-bold">-</span>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Posisi Kuadran:</span>
+              <span id="sim4-res-quad" class="text-royal-300 font-bold">-</span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-48 bg-voidbg border border-slate-800 rounded-xl overflow-hidden mt-auto">
+            <canvas id="sim4Canvas" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIM 5: Simulasi Sudut Elevasi (Bab 10) -->
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <div class="border-b border-slate-800 pb-3">
+          <span class="font-mono text-xs font-bold text-gold-400 uppercase">Simulasi 5 &bull; Bab 10 (Penerapan Sehari-hari)</span>
+          <h3 class="font-serif text-xl font-bold text-slate-100 mt-0.5">Simulasi Sudut Elevasi &amp; Tinggi Objek (Menara / Gedung)</h3>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4 bg-voidbg/75 border border-slate-800 rounded-2xl p-4">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Jarak Pengamat ke Objek (d)</span>
+                <span id="sim5-dist-val" class="font-mono font-bold text-ice-300">25 m</span>
+              </div>
+              <input type="range" id="sim5-dist" min="5" max="80" step="1" value="25" oninput="calculateSim5()" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Sudut Elevasi (&theta;)</span>
+                <span id="sim5-elev-val" class="font-mono font-bold text-gold-300">45&deg;</span>
+              </div>
+              <input type="range" id="sim5-elev" min="10" max="75" step="1" value="45" oninput="calculateSim5()" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Tinggi Mata Pengamat (t<sub>mata</sub>)</span>
+                <span id="sim5-eye-val" class="font-mono font-bold text-royal-300">1.6 m</span>
+              </div>
+              <input type="range" id="sim5-eye" min="0" max="2.5" step="0.1" value="1.6" oninput="calculateSim5()" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="gold-formula-card rounded-xl p-4 space-y-1.5">
+              <p class="text-xs text-slate-400">Perhitungan Tinggi Total Objek:</p>
+              <p id="sim5-formula" class="font-mono text-xs text-slate-300">h = d &middot; tan(&theta;) + t_mata</p>
+              <p id="sim5-result" class="font-mono text-lg font-bold text-gold-300 pt-1">Tinggi Total: 26.60 m</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-voidbg border border-slate-800 rounded-2xl p-3">
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="sim5Canvas" class="w-full h-full block rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 4: KUIS INTERAKTIF (10 SOAL INTI BAB 1 - BAB 10)     -->
+    <!-- ======================================================= -->
+    <section id="view-kuis" class="hidden max-w-4xl mx-auto space-y-6 fade-in">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <!-- Quiz Header & Package/Filter Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-gold-400 font-bold">Kuis Ringkas 10 Soal Inti (Bab 1 – Bab 10)</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
+              Kuis Interaktif Trigonometri
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">Peserta: <strong class="text-slate-200">Miseri Aprilina Cordiaz Zebua</strong> (TIF-A1 • 232601049)</p>
+          </div>
+
+          <div class="bg-voidbg border border-slate-800 rounded-xl px-4 py-2.5 text-right shrink-0">
+            <span class="text-[11px] text-slate-400 block">Skor Terkumpul</span>
+            <span id="quiz-score-text" class="font-mono text-xl font-bold text-gold-400">0 / 100</span>
+          </div>
+        </div>
+
+        <!-- Package Mode & Chapter Filter Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-voidbg/70 border border-slate-800 rounded-2xl p-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-400 font-medium mr-1">Paket Soal:</span>
+            <button onclick="setQuizPackage('full')" id="pkg-full"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold-500 text-voidbg transition">
+              Paket Lengkap (10 Soal)
+            </button>
+            <button onclick="setQuizPackage('santai')" id="pkg-santai"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-gold-300 border border-slate-700 transition">
+              Paket Santai (5 Soal Pilihan)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="quiz-chapter-filter" class="text-xs text-slate-400 whitespace-nowrap">Filter Bab:</label>
+            <select id="quiz-chapter-filter" onchange="applyChapterFilter(this.value)"
+              class="bg-surface border border-slate-700 focus:border-gold-400 rounded-xl px-3 py-1.5 text-xs font-mono text-slate-100 outline-none">
+              <option value="all">Semua Bab (1–10)</option>
+              <option value="1">Bab 1: Pengukuran Sudut</option>
+              <option value="2">Bab 2: Perbandingan Trigonometri</option>
+              <option value="3">Bab 3: Grafik Fungsi</option>
+              <option value="4">Bab 4: Identitas Trigonometri</option>
+              <option value="5">Bab 5: Dalil-Dalil Segitiga</option>
+              <option value="6">Bab 6: Koordinat Kutub</option>
+              <option value="7">Bab 7: Rumus Fungsi Trigonometri</option>
+              <option value="8">Bab 8: Persamaan &amp; Pertidaksamaan</option>
+              <option value="9">Bab 9: Limit Fungsi</option>
+              <option value="10">Bab 10: Penerapan Sehari-hari</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs text-slate-400">
+            <span id="quiz-step-label">Soal 1 dari 10</span>
+            <span id="quiz-bab-label" class="font-mono text-royal-300 font-semibold">Bab 1</span>
+          </div>
+          <div class="w-full h-2 bg-voidbg rounded-full overflow-hidden border border-slate-800">
+            <div id="quiz-progress-fill" class="h-full bg-gradient-to-r from-royal-500 via-gold-400 to-mint-300 transition-all duration-300" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <!-- Active Question Area -->
+        <div id="quiz-active-box" class="space-y-5">
+          <div class="bg-voidbg/90 border border-slate-800 rounded-2xl p-5 sm:p-6">
+            <p id="quiz-q-text" class="text-base sm:text-lg font-medium text-slate-100 leading-relaxed"></p>
+          </div>
+
+          <div id="quiz-options-list" class="grid grid-cols-1 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Explanation Box -->
+          <div id="quiz-exp-card" class="hidden rounded-2xl p-4 sm:p-5 border space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span id="quiz-status-pill" class="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase"></span>
+              <span class="text-xs font-mono text-slate-400">Pembahasan Soal</span>
+            </div>
+            <p id="quiz-exp-body" class="text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <!-- Question Navigation -->
+          <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+            <button onclick="prevQuizQ()" id="quiz-prev-btn"
+              class="px-4 py-2.5 rounded-xl bg-surface hover:bg-elevated border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition">
+              &larr; Sebelumnya
+            </button>
+            <button onclick="nextQuizQ()" id="quiz-next-btn"
+              class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-voidbg text-xs sm:text-sm font-bold transition shadow-md">
+              Soal Berikutnya &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Certificate & Result Summary View -->
+        <div id="quiz-certificate-box" class="hidden space-y-6 py-2">
+          <div class="rounded-3xl bg-gradient-to-br from-voidbg via-surface to-voidbg border-2 border-gold-400/50 p-6 sm:p-10 text-center space-y-5 relative overflow-hidden shadow-2xl">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-300 font-mono text-xs uppercase tracking-widest">
+              Sertifikat Hasil Belajar Trigonometri
+            </div>
+
+            <div class="space-y-1">
+              <p class="text-xs sm:text-sm text-slate-400">Diberikan secara digital kepada:</p>
+              <h3 class="font-serif text-2xl sm:text-4xl font-bold text-gold-300">
+                Miseri Aprilina Cordiaz Zebua
+              </h3>
+              <p class="font-mono text-xs sm:text-sm text-royal-300">
+                Kelas: TIF-A1 &bull; NIM: 232601049
+              </p>
+            </div>
+
+            <p class="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+              Telah menyelesaikan evaluasi pembelajaran interaktif mata kuliah <strong>Trigonometri</strong> (cakupan Bab 1 hingga Bab 10) dengan capaian sebagai berikut:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto pt-1">
+              <div class="bg-voidbg/90 border border-slate-800 rounded-2xl p-3.5">
+                <span class="text-[11px] text-slate-400 block">Nilai / Skor</span>
+                <span id="cert-score-val" class="font-mono text-xl font-bold text-gold-400">0 / 100</span>
+              </div>
+              <div class="bg-voidbg/90 border border-slate-800 rounded-2xl p-3.5">
+                <span class="text-[11px] text-slate-400 block">Persentase</span>
+                <span id="cert-pct-val" class="font-mono text-xl font-bold text-mint-300">0%</span>
+              </div>
+              <div class="bg-voidbg/90 border border-slate-800 rounded-2xl p-3.5">
+                <span class="text-[11px] text-slate-400 block">Predikat</span>
+                <span id="cert-grade-val" class="font-mono text-base sm:text-lg font-bold text-royal-300">-</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 max-w-2xl mx-auto">
+              <span>Peserta: <strong class="text-slate-200">Miseri Aprilina Cordiaz Zebua</strong> (232601049)</span>
+              <span>Referensi: Buku <em>Trigonometri</em> — Fadrik Adi Fahrudin, M.Pd.</span>
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <button onclick="resetQuizSession()" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-voidbg font-bold text-sm transition shadow-lg">
+              Ulangi Kuis
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER WITH IDENTITY & BOOK REFERENCE                     -->
+  <!-- ========================================================= -->
+  <footer class="border-t border-slate-800/90 bg-surface/80 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="space-y-1">
+        <p class="text-slate-200 font-semibold text-sm">
+          Miseri Aprilina Cordiaz Zebua <span class="text-gold-400 font-normal">- Trigonometri Interaktif</span>
+        </p>
+        <p class="font-mono text-xs">
+          Nama: <span class="text-gold-300">Miseri Aprilina Cordiaz Zebua</span> &bull; Kelas: <span class="text-royal-300">TIF-A1</span> &bull; NIM: <span class="text-ice-300">232601049</span>
+        </p>
+      </div>
+      <div class="md:text-right space-y-1">
+        <p>Referensi: Buku <em>Trigonometri</em> karya <strong class="text-slate-200">Fadrik Adi Fahrudin, M.Pd.</strong></p>
+        <p class="font-mono text-[11px] text-slate-500">Materi Lengkap Bab 1 s.d. Bab 10 &bull; Aplikasi Web Mandiri</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT DATA & INTERACTIVE MODULES                     -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE CURRICULUM DATA: BAB 1 TO BAB 10
+    // =========================================================================
+    const curriculumData = [
+      {
+        bab: 1,
+        code: "01",
+        short: "Pengukuran Sudut",
+        title: "Pengukuran Sudut",
+        description: "Sudut terbentuk dari perputaran sinar garis terhadap titik pangkalnya dari sisi awal ke sisi terminal. Satuan pengukuran sudut yang utama adalah derajat (\(^\circ\)), menit (\('\)), detik (\(''\)), dan radian (\(\text{rad}\)), di mana satu radian didefinisikan sebagai besar sudut pusat lingkaran yang panjang busurnya sama dengan jari-jari lingkaran.",
+        showSpecialTable: false,
+        formulas: [
+          { label: "Derajat ke Radian", expr: "\\(\\theta\\text{ (rad)} = \\theta(^\\circ) \\times \\dfrac{\\pi}{180^\\circ}\\)" },
+          { label: "Radian ke Derajat", expr: "\\(\\theta(^\\circ) = \\theta\\text{ (rad)} \\times \\dfrac{180^\\circ}{\\pi}\\)" },
+          { label: "Konversi DMS", expr: "\\(1^\\circ = 60' \\quad|\\quad 1' = 60'' \\quad|\\quad 1^\\circ = 3.600''\\)" },
+          { label: "Panjang Busur & Juring", expr: "\\(s = r \\cdot \\theta\\text{ (rad)}\\)<br>\\(L_{\\text{juring}} = \\dfrac{1}{2} r^2 \\theta\\text{ (rad)}\\)" }
+        ],
+        examples: [
+          {
+            q: "Ubahlah sudut \\(135^\\circ\\) ke dalam satuan radian dan nyatakan \\(\\dfrac{5\\pi}{6}\\text{ rad}\\) ke dalam derajat!",
+            steps: [
+              "\\(135^\\circ = 135 \\times \\dfrac{\\pi}{180} = \\dfrac{135}{180}\\pi = \\dfrac{3\\pi}{4}\\text{ rad} \\approx 2{,}356\\text{ rad}\\).",
+              "\\(\\dfrac{5\\pi}{6}\\text{ rad} = \\dfrac{5\\pi}{6} \\times \\dfrac{180^\\circ}{\\pi} = 5 \\times 30^\\circ = 150^\\circ\\)."
+            ]
+          },
+          {
+            q: "Nyatakan sudut \\(42{,}5^\\circ\\) ke dalam bentuk derajat, menit, dan detik (\\(^\\circ\\;'\\;''\\))!",
+            steps: [
+              "Bagian bulat adalah \\(42^\\circ\\).",
+              "Sisa desimal \\(0{,}5^\\circ\\) diubah ke menit: \\(0{,}5 \\times 60' = 30'\\), detik \\(= 0''\\).",
+              "Hasilnya adalah \\(42^\\circ\\;30'\\;00''\\)."
+            ]
+          }
+        ]
+      },
+      {
+        bab: 2,
+        code: "02",
+        short: "Perbandingan Trig.",
+        title: "Perbandingan Trigonometri",
+        description: "Pada segitiga siku-siku dengan sudut lancip \(\theta\), terdapat enam perbandingan dasar: sinus (\(\sin\)), cosinus (\(\cos\)), tangen (\(\tan\)), serta kebalikannya yaitu cosecan (\(\csc\)), secan (\(\sec\)), dan cotangen (\(\cot\)). Dalam bidang koordinat, konsep ini meluas ke empat kuadran (\(0^\circ\text{–}360^\circ\)) dengan aturan tanda positif/negatif masing-masing kuadran.",
+        showSpecialTable: true,
+        formulas: [
+          { label: "Sinus & Cosecan", expr: "\\(\\sin \\theta = \\dfrac{\\text{depan}}{\\text{miring}} = \\dfrac{y}{r}\\)<br>\\(\\csc \\theta = \\dfrac{\\text{miring}}{\\text{depan}} = \\dfrac{r}{y}\\)" },
+          { label: "Cosinus & Secan", expr: "\\(\\cos \\theta = \\dfrac{\\text{samping}}{\\text{miring}} = \\dfrac{x}{r}\\)<br>\\(\\sec \\theta = \\dfrac{\\text{miring}}{\\text{samping}} = \\dfrac{r}{x}\\)" },
+          { label: "Tangen & Cotangen", expr: "\\(\\tan \\theta = \\dfrac{\\text{depan}}{\\text{samping}} = \\dfrac{y}{x}\\)<br>\\(\\cot \\theta = \\dfrac{\\text{samping}}{\\text{depan}} = \\dfrac{x}{y}\\)" },
+          { label: "Aturan Kuadran", expr: "Kuadran I (\\(0^\\circ\\text{–}90^\\circ\\)): Semua (\\(+\\))<br>Kuadran II (\\(90^\\circ\\text{–}180^\\circ\\)): \\(\\sin, \\csc\\) (\\(+\\))<br>Kuadran III (\\(180^\\circ\\text{–}270^\\circ\\)): \\(\\tan, \\cot\\) (\\(+\\))<br>Kuadran IV (\\(270^\\circ\\text{–}360^\\circ\\)): \\(\\cos, \\sec\\) (\\(+\\))" }
+        ],
+        examples: [
+          {
+            q: "Diketahui pada segitiga siku-siku, sisi depan sudut \\(\\theta = 8\\) dan sisi samping \\(= 15\\). Tentukan nilai \\(\\sin \\theta\\) dan \\(\\sec \\theta\\)!",
+            steps: [
+              "Hitung sisi miring: \\(r = \\sqrt{8^2 + 15^2} = \\sqrt{64 + 225} = \\sqrt{289} = 17\\).",
+              "\\(\\sin \\theta = \\dfrac{8}{17}\\).",
+              "\\(\\sec \\theta = \\dfrac{\\text{miring}}{\\text{samping}} = \\dfrac{17}{15}\\)."
+            ]
+          }
+        ]
+      },
+      {
+        bab: 3,
+        code: "03",
+        short: "Grafik Fungsi",
+        title: "Grafik Fungsi Trigonometri",
+        description: "Grafik fungsi trigonometri menggambarkan perubahan nilai fungsi terhadap sudut \(x\) dalam interval tertentu. Fungsi sinus dan cosinus berbentuk gelombang periodik dengan periode dasar \(360^\circ\) (\(2\pi\text{ rad}\)), sedangkan fungsi tangen memiliki periode \(180^\circ\) (\(\pi\text{ rad}\)) dan garis asimtot pada kelipatan ganjil dari \(90^\circ\).",
+        showSpecialTable: false,
+        formulas: [
+          { label: "Bentuk Umum Gelombang", expr: "\\(y = A \\sin(kx \\pm \\phi) + C\\)<br>\\(y = A \\cos(kx \\pm \\phi) + C\\)" },
+          { label: "Amplitudo & Nilai Ekstrem", expr: "\\(\\text{Amplitudo} = |A|\\)<br>\\(y_{\\text{maks}} = |A| + C \\quad|\\quad y_{\\text{min}} = -|A| + C\\)" },
+          { label: "Periode sin, cos, csc, sec", expr: "\\(T = \\dfrac{360^\\circ}{|k|} \\quad \\text{atau} \\quad T = \\dfrac{2\\pi}{|k|}\\)" },
+          { label: "Periode tan & cot", expr: "\\(T = \\dfrac{180^\\circ}{|k|} \\quad \\text{atau} \\quad T = \\dfrac{\\pi}{|k|}\\)" }
+        ],
+        examples: [
+          {
+            q: "Tentukan amplitudo, periode, dan nilai maksimum dari \\(y = 2\\sin(3x) + 1\\)!",
+            steps: [
+              "Diperoleh \\(A = 2\\), \\(k = 3\\), dan \\(C = 1\\).",
+              "\\(\\text{Amplitudo} = |2| = 2\\).",
+              "\\(\\text{Periode } (T) = \\dfrac{360^\\circ}{3} = 120^\\circ\\) (atau \\(\\dfrac{2\\pi}{3}\\text{ rad}\\)).",
+              "Nilai maksimum: \\(y_{\\text{maks}} = 2 + 1 = 3\\)."
+            ]
+          }
+        ]
+      },
+      {
+        bab: 4,
+        code: "04",
+        short: "Identitas Trig.",
+        title: "Identitas Trigonometri",
+        description: "Identitas trigonometri adalah persamaan yang bernilai benar untuk setiap nilai sudut dalam domain terdefinisinya. Identitas ini terdiri dari identitas kebalikan, identitas perbandingan, dan identitas Pythagoras yang digunakan untuk menyederhanakan ekspresi maupun membuktikan kesamaan trigonometri.",
+        showSpecialTable: false,
+        formulas: [
+          { label: "Identitas Pythagoras Utama", expr: "\\(\\sin^2\\theta + \\cos^2\\theta = 1\\)" },
+          { label: "Identitas Tangen–Secan", expr: "\\(1 + \\tan^2\\theta = \\sec^2\\theta\\)" },
+          { label: "Identitas Cotangen–Cosecan", expr: "\\(1 + \\cot^2\\theta = \\csc^2\\theta\\)" },
+          { label: "Identitas Rasio & Kebalikan", expr: "\\(\\tan \\theta = \\dfrac{\\sin \\theta}{\\cos \\theta}\\)<br>\\(\\cot \\theta = \\dfrac{\\cos \\theta}{\\sin \\theta}\\)" }
+        ],
+        examples: [
+          {
+            q: "Sederhanakan bentuk \\((1 - \\cos^2 x) \\cdot \\sec^2 x\\)!",
+            steps: [
+              "Berdasarkan identitas Pythagoras: \\(1 - \\cos^2 x = \\sin^2 x\\).",
+              "Karena \\(\\sec^2 x = \\dfrac{1}{\\cos^2 x}\\), maka \\(\\sin^2 x \\cdot \\dfrac{1}{\\cos^2 x} = \\dfrac{\\sin^2 x}{\\cos^2 x} = \\tan^2 x\\)."
+            ]
+          }
+        ]
+      },
+      {
+        bab: 5,
+        code: "05",
+        short: "Dalil Segitiga",
+        title: "Dalil-Dalil Trigonometri",
+        description: "Dalil-dalil trigonometri berlaku pada segitiga sembarang \(ABC\) dengan panjang sisi \(a, b, c\) di hadapan sudut \(A, B, C\). Bab ini mencakup Aturan Sinus, Aturan Cosinus, rumus luas segitiga berbasis trigonometri maupun Heron, serta dalil garis-garis istimewa pada segitiga.",
+        showSpecialTable: false,
+        formulas: [
+          { label: "Aturan Sinus", expr: "\\(\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R\\)" },
+          { label: "Aturan Cosinus", expr: "\\(a^2 = b^2 + c^2 - 2bc\\cos A\\)<br>\\(b^2 = a^2 + c^2 - 2ac\\cos B\\)" },
+          { label: "Luas Segitiga Trigonometri", expr: "\\(L = \\dfrac{1}{2}ab\\sin C\\)<br>\\(L = \\dfrac{1}{2}bc\\sin A\\)" },
+          { label: "Rumus Heron", expr: "\\(s = \\dfrac{1}{2}(a + b + c)\\)<br>\\(L = \\sqrt{s(s - a)(s - b)(s - c)}\\)" }
+        ],
+        examples: [
+          {
+            q: "Diketahui segitiga \\(ABC\\) dengan \\(b = 6\\text{ cm}\\), \\(c = 8\\text{ cm}\\), dan sudut \\(A = 60^\\circ\\). Hitung panjang sisi \\(a\\) dan luas segitiga!",
+            steps: [
+              "\\(a^2 = 6^2 + 8^2 - 2(6)(8)\\cos 60^\\circ = 36 + 64 - 96\\left(\\dfrac{1}{2}\\right) = 100 - 48 = 52 \\implies a = \\sqrt{52} = 2\\sqrt{13}\\text{ cm}\\).",
+              "\\(L = \\dfrac{1}{2} \\cdot 6 \\cdot 8 \\cdot \\sin 60^\\circ = 24 \\cdot \\left(\\dfrac{1}{2}\\sqrt{3}\\right) = 12\\sqrt{3}\\text{ cm}^2\\)."
+            ]
+          }
+        ]
+      },
+      {
+        bab: 6,
+        code: "06",
+        short: "Koordinat Kutub",
+        title: "Koordinat Kartesius dan Koordinat Kutub",
+        description: "Posisi suatu titik pada bidang dapat dinyatakan sebagai koordinat Kartesius \(P(x, y)\) atau koordinat kutub \(P(r, \alpha)\), di mana \(r\) adalah jarak dari titik asal (kutub) ke titik \(P\) dan \(\alpha\) adalah sudut arah dari sumbu-\(x\) positif berlawanan arah jarum jam.",
+        showSpecialTable: false,
+        formulas: [
+          { label: "Kutub ke Kartesius", expr: "\\(x = r\\cos\\alpha\\)<br>\\(y = r\\sin\\alpha\\)" },
+          { label: "Kartesius ke Kutub", expr: "\\(r = \\sqrt{x^2 + y^2}\\)<br>\\(\\tan\\alpha = \\dfrac{y}{x}\\)" },
+          { label: "Penentuan Sudut Arah", expr: "Sesuaikan \\(\\alpha\\) (\\(0^\\circ\\text{–}360^\\circ\\)) dengan tanda \\(x\\) dan \\(y\\) pada kuadran titik berada." },
+          { label: "Jarak Dua Titik Kutub", expr: "\\(d = \\sqrt{r_1^2 + r_2^2 - 2r_1 r_2\\cos(\\alpha_2 - \\alpha_1)}\\)" }
+        ],
+        examples: [
+          {
+            q: "Ubahlah koordinat kutub \\(P(4, 30^\\circ)\\) ke dalam koordinat Kartesius!",
+            steps: [
+              "\\(x = r\\cos\\alpha = 4\\cos 30^\\circ = 4 \\cdot \\left(\\dfrac{1}{2}\\sqrt{3}\\right) = 2\\sqrt{3}\\).",
+              "\\(y = r\\sin\\alpha = 4\\sin 30^\\circ = 4 \\cdot \\left(\\dfrac{1}{2}\\right) = 2\\).",
+              "Jadi koordinat Kartesiusnya adalah \\(P(2\\sqrt{3}, 2)\\)."
+            ]
+          }
+        ]
+      },
+      {
+        bab: 7,
+        code: "07",
+        short: "Rumus Fungsi Trig.",
+        title: "Rumus Fungsi Trigonometri",
+        description: "Rumus fungsi trigonometri lanjutan mencakup rumus jumlah dan selisih dua sudut (\(\alpha \pm \beta\)), rumus sudut rangkap (\(2\alpha\)), sudut tengahan (\(\frac{1}{2}\alpha\)), serta rumus jumlah/selisih dan perkalian sinus-cosinus.",
+        showSpecialTable: false,
+        formulas: [
+          { label: "Jumlah & Selisih Sinus", expr: "\\(\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta\\)<br>\\(\\sin(\\alpha - \\beta) = \\sin\\alpha\\cos\\beta - \\cos\\alpha\\sin\\beta\\)" },
+          { label: "Jumlah & Selisih Cosinus", expr: "\\(\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta\\)<br>\\(\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta\\)" },
+          { label: "Sudut Rangkap", expr: "\\(\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha\\)<br>\\(\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha = 1 - 2\\sin^2\\alpha\\)" },
+          { label: "Jumlah & Selisih Tangen", expr: "\\(\\tan(\\alpha \\pm \\beta) = \\dfrac{\\tan\\alpha \\pm \\tan\\beta}{1 \\mp \\tan\\alpha\\tan\\beta}\\)" }
+        ],
+        examples: [
+          {
+            q: "Tentukan nilai dari \\(\\cos 15^\\circ\\)!",
+            steps: [
+              "Gunakan selisih sudut istimewa: \\(15^\\circ = 45^\\circ - 30^\\circ\\).",
+              "\\(\\cos(45^\\circ - 30^\\circ) = \\cos 45^\\circ\\cos 30^\\circ + \\sin 45^\\circ\\sin 30^\\circ\\)",
+              "\\(= \\left(\\dfrac{1}{2}\\sqrt{2}\\right)\\left(\\dfrac{1}{2}\\sqrt{3}\\right) + \\left(\\dfrac{1}{2}\\sqrt{2}\\right)\\left(\\dfrac{1}{2}\\right) = \\dfrac{1}{4}(\\sqrt{6} + \\sqrt{2})\\)."
+            ]
+          }
+        ]
+      },
+      {
+        bab: 8,
+        code: "08",
+        short: "Persamaan & Pertid.",
+        title: "Persamaan dan Pertidaksamaan Trigonometri",
+        description: "Persamaan trigonometri adalah persamaan yang memuat fungsi trigonometri dari suatu sudut yang belum diketahui. Penyelesaiannya mempertimbangkan keperiodikan fungsi pada selang interval tertentu, sedangkan pertidaksamaan trigonometri diselesaikan menggunakan pembuat nol dan interval garis bilangan.",
+        showSpecialTable: false,
+        formulas: [
+          { label: "Persamaan sin x = sin α", expr: "\\(x = \\alpha + k \\cdot 360^\\circ\\)<br>atau \\(x = (180^\\circ - \\alpha) + k \\cdot 360^\\circ\\)" },
+          { label: "Persamaan cos x = cos α", expr: "\\(x = \\alpha + k \\cdot 360^\\circ\\)<br>atau \\(x = -\\alpha + k \\cdot 360^\\circ\\)" },
+          { label: "Persamaan tan x = tan α", expr: "\\(x = \\alpha + k \\cdot 180^\\circ \\quad (k \\in \\mathbb{Z})\\)" },
+          { label: "Bentuk a cos x + b sin x = c", expr: "\\(k\\cos(x - \\alpha) = c\\), dengan \\(k = \\sqrt{a^2 + b^2}\\) dan \\(\\tan\\alpha = \\dfrac{b}{a}\\)" }
+        ],
+        examples: [
+          {
+            q: "Tentukan himpunan penyelesaian \\(\\sin x = \\dfrac{1}{2}\\) untuk \\(0^\\circ \\le x \\le 360^\\circ\\)!",
+            steps: [
+              "\\(\\sin x = \\sin 30^\\circ\\), sehingga \\(\\alpha = 30^\\circ\\).",
+              "Cabang 1: \\(x = 30^\\circ + k \\cdot 360^\\circ \\implies\\) untuk \\(k = 0\\) diperoleh \\(x = 30^\\circ\\).",
+              "Cabang 2: \\(x = (180^\\circ - 30^\\circ) + k \\cdot 360^\\circ = 150^\\circ + k \\cdot 360^\\circ \\implies\\) untuk \\(k = 0\\) diperoleh \\(x = 150^\\circ\\).",
+              "Jadi \\(\\text{HP} = \\{30^\\circ, 150^\\circ\\}\\)."
+            ]
+          }
+        ]
+      },
+      {
+        bab: 9,
+        code: "09",
+        short: "Limit Fungsi",
+        title: "Limit Fungsi Trigonometri",
+        description: "Limit fungsi trigonometri menyelidiki nilai pendekatan fungsi trigonometri ketika sudut mendekati suatu nilai tertentu (dalam satuan radian). Teorema limit dasar menjadi jembatan penting menuju konsep turunan fungsi trigonometri.",
+        showSpecialTable: false,
+        formulas: [
+          { label: "Limit Dasar Sinus", expr: "\\(\\lim_{x \\to 0} \\dfrac{\\sin x}{x} = 1 \\quad|\\quad \\lim_{x \\to 0} \\dfrac{x}{\\sin x} = 1\\)" },
+          { label: "Limit Dasar Tangen", expr: "\\(\\lim_{x \\to 0} \\dfrac{\\tan x}{x} = 1 \\quad|\\quad \\lim_{x \\to 0} \\dfrac{x}{\\tan x} = 1\\)" },
+          { label: "Rumus Cepat Koefisien", expr: "\\(\\lim_{x \\to 0} \\dfrac{\\sin(ax)}{bx} = \\dfrac{a}{b}\\)<br>\\(\\lim_{x \\to 0} \\dfrac{\\tan(ax)}{\\sin(bx)} = \\dfrac{a}{b}\\)" },
+          { label: "Identitas Bantu 1 − cos", expr: "\\(1 - \\cos(ax) = 2\\sin^2\\left(\\dfrac{1}{2}ax\\right)\\)" }
+        ],
+        examples: [
+          {
+            q: "Hitunglah nilai dari \\(\\lim_{x \\to 0} \\dfrac{\\sin(4x)}{2x}\\)!",
+            steps: [
+              "Gunakan sifat koefisien limit: \\(\\lim_{x \\to 0} \\dfrac{\\sin(ax)}{bx} = \\dfrac{a}{b}\\).",
+              "Dengan \\(a = 4\\) dan \\(b = 2\\), diperoleh \\(\\dfrac{4}{2} = 2\\)."
+            ]
+          }
+        ]
+      },
+      {
+        bab: 10,
+        code: "10",
+        short: "Penerapan Nyata",
+        title: "Penerapan Trigonometri dalam Kehidupan Sehari-hari",
+        description: "Trigonometri diterapkan secara luas dalam pengukuran tinggi gedung/menara menggunakan sudut elevasi dan depresi, penentuan arah dan jarak navigasi kapal/pesawat, survei lahan, hingga pemodelan fenomena gelombang periodik.",
+        showSpecialTable: false,
+        formulas: [
+          { label: "Sudut Elevasi (Ke Atas)", expr: "\\(\\tan\\theta = \\dfrac{\\Delta h}{d}\\)<br>\\(h_{\\text{total}} = d\\tan\\theta + t_{\\text{pengamat}}\\)" },
+          { label: "Sudut Depresi (Ke Bawah)", expr: "\\(\\tan\\theta = \\dfrac{h}{d}\\)<br>(sudut depresi = sudut elevasi dari bawah)" },
+          { label: "Navigasi & Pelayaran", expr: "Arah/jurusan tiga angka diukur searah jarum jam dari Utara (\\(000^\\circ\\))." },
+          { label: "Jarak & Ketinggian", expr: "Dihitung menggunakan perbandingan trigonometri atau Aturan Sinus/Cosinus." }
+        ],
+        examples: [
+          {
+            q: "Seseorang berdiri \\(30\\text{ m}\\) dari pangkal tiang bendera dan melihat puncak tiang dengan sudut elevasi \\(30^\\circ\\). Jika tinggi mata pengamat \\(1{,}5\\text{ m}\\), berapa tinggi tiang bendera?",
+            steps: [
+              "Selisih tinggi di atas mata: \\(\\Delta h = 30 \\cdot \\tan 30^\\circ = 30 \\cdot \\left(\\dfrac{1}{3}\\sqrt{3}\\right) = 10\\sqrt{3}\\text{ m} \\approx 17{,}32\\text{ m}\\).",
+              "Tinggi tiang \\(= 17{,}32 + 1{,}5 = 18{,}82\\text{ meter}\\)."
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Trigger MathJax typeset safely after dynamic DOM updates
+    function typesetMath(elements) {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise(elements || undefined).catch((err) => console.warn('MathJax typeset:', err));
+      }
+    }
+
+    let currentMateriIdx = 0;
+
+    function initMateriTab() {
+      const pillsEl = document.getElementById('materi-pills');
+      pillsEl.innerHTML = curriculumData.map((item, idx) => {
+        const isActive = idx === currentMateriIdx;
+        return `
+          <button onclick="selectMateri(${idx})" id="mpill-${idx}"
+            class="px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition flex items-center gap-2 border ${
+              isActive
+                ? 'bg-gold-500/20 text-gold-300 border-gold-400/45 shadow-sm'
+                : 'bg-voidbg/70 text-slate-400 border-slate-800 hover:text-slate-100 hover:border-slate-700'
+            }">
+            <span class="font-mono font-bold ${isActive ? 'text-gold-400' : 'text-royal-300'}">Bab ${item.bab}</span>
+            <span>${item.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      const gridEl = document.getElementById('all-chapters-grid');
+      gridEl.innerHTML = curriculumData.map((item, idx) => `
+        <button onclick="selectMateriAndScroll(${idx})"
+          class="text-left p-3.5 rounded-xl bg-voidbg/80 hover:bg-elevated border border-slate-800 hover:border-gold-400/40 transition space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-gold-400">BAB ${item.bab}</span>
+            <span class="text-[11px] font-mono text-slate-500">#${item.code}</span>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-slate-100 line-clamp-1">${item.title}</p>
+          <p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">${item.description}</p>
+        </button>
+      `).join('');
+
+      renderMateriDetail(currentMateriIdx);
+      typesetMath([document.getElementById('all-chapters-grid')]);
+    }
+
+    function selectMateri(idx) {
+      currentMateriIdx = idx;
+      curriculumData.forEach((_, i) => {
+        const btn = document.getElementById(`mpill-${i}`);
+        if (!btn) return;
+        if (i === idx) {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition flex items-center gap-2 border bg-gold-500/20 text-gold-300 border-gold-400/45 shadow-sm";
+          btn.querySelector('span').className = "font-mono font-bold text-gold-400";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition flex items-center gap-2 border bg-voidbg/70 text-slate-400 border-slate-800 hover:text-slate-100 hover:border-slate-700";
+          btn.querySelector('span').className = "font-mono font-bold text-royal-300";
+        }
+      });
+      renderMateriDetail(idx);
+    }
+
+    function selectMateriAndScroll(idx) {
+      selectMateri(idx);
+      document.getElementById('m-bab-tag').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderMateriDetail(idx) {
+      const item = curriculumData[idx];
+      document.getElementById('m-bab-tag').textContent = `BAB ${item.bab} • RINGKASAN MATERI`;
+      document.getElementById('m-bab-title').textContent = item.title;
+      document.getElementById('m-bab-badge').textContent = item.code;
+      document.getElementById('m-bab-desc').innerHTML = item.description;
+
+      const tableBox = document.getElementById('m-special-table');
+      if (item.showSpecialTable) {
+        tableBox.classList.remove('hidden');
+      } else {
+        tableBox.classList.add('hidden');
+      }
+
+      const formulasEl = document.getElementById('m-bab-formulas');
+      formulasEl.innerHTML = item.formulas.map(f => `
+        <div class="gold-formula-card rounded-xl p-3.5 space-y-1.5">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-royal-300">${f.label}</span>
+          <div class="font-mono text-xs sm:text-sm text-gold-300 whitespace-pre-line leading-relaxed font-medium">${f.expr}</div>
+        </div>
+      `).join('');
+
+      const examplesEl = document.getElementById('m-bab-examples');
+      examplesEl.innerHTML = item.examples.map((ex, i) => `
+        <div class="bg-voidbg/85 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-start gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-gold-400/15 text-gold-300 border border-gold-400/30 font-mono text-xs font-bold shrink-0 mt-0.5">
+              Contoh ${i + 1}
+            </span>
+            <p class="text-sm font-medium text-slate-100 leading-relaxed">${ex.q}</p>
+          </div>
+          <div class="pl-3.5 border-l-2 border-mint-300/60 space-y-1.5">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-mint-300">Langkah Pembahasan:</span>
+            ${ex.steps.map(st => `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">&bull; ${st}</p>`).join('')}
+          </div>
+        </div>
+      `).join('');
+      typesetMath([document.getElementById('view-materi')]);
+    }
+
+    // =========================================================================
+    // 2. TAB NAVIGATION & SLIDE PPT PRESENTATION MODE
+    // =========================================================================
+    let activeMainTab = 'materi';
+    let currentSlideIdx = 0;
+
+    function switchTab(tabName) {
+      activeMainTab = tabName;
+      const tabs = ['materi', 'slide', 'lab', 'kuis'];
+
+      tabs.forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.className = "main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-gradient-to-r from-gold-400/20 to-royal-500/20 text-gold-300 border border-gold-400/40 shadow-sm";
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.className = "main-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-100 hover:bg-elevated/60 transition-all whitespace-nowrap border border-transparent";
+        }
+      });
+
+      if (tabName === 'slide') {
+        renderSlide(currentSlideIdx);
+      } else if (tabName === 'lab') {
+        requestAnimationFrame(() => {
+          convertFromDeg();
+          updateSim2Graph();
+          calculateSim3();
+          calculateSim4();
+          calculateSim5();
+        });
+      } else if (tabName === 'kuis') {
+        renderQuizQuestion();
+      }
+    }
+
+    function initSlideDeck() {
+      const jumpEl = document.getElementById('slide-jump-pills');
+      jumpEl.innerHTML = curriculumData.map((c, idx) => `
+        <button onclick="goToSlide(${idx})" id="sjump-${idx}"
+          class="px-2.5 py-1 rounded-lg font-mono text-xs font-semibold border transition whitespace-nowrap ${
+            idx === currentSlideIdx
+              ? 'bg-gold-500 text-voidbg border-gold-400'
+              : 'bg-voidbg text-slate-400 border-slate-800 hover:text-slate-100'
+          }">
+          B${c.bab}
+        </button>
+      `).join('');
+
+      const dotsEl = document.getElementById('slide-dots');
+      dotsEl.innerHTML = curriculumData.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}"
+          class="w-2.5 h-2.5 rounded-full transition ${idx === currentSlideIdx ? 'bg-gold-400 scale-110' : 'bg-slate-700 hover:bg-slate-500'}"></button>
+      `).join('');
+
+      renderSlide(currentSlideIdx);
+    }
+
+    function renderSlide(idx) {
+      currentSlideIdx = idx;
+      const item = curriculumData[idx];
+      const total = curriculumData.length;
+
+      document.getElementById('slide-counter').textContent = `SLIDE ${idx + 1} / ${total}`;
+      document.getElementById('slide-kicker').textContent = `BAB ${item.bab} • ${item.short.toUpperCase()}`;
+      document.getElementById('slide-heading').textContent = item.title;
+
+      // Update jump pills & dots
+      curriculumData.forEach((_, i) => {
+        const jBtn = document.getElementById(`sjump-${i}`);
+        if (jBtn) {
+          jBtn.className = `px-2.5 py-1 rounded-lg font-mono text-xs font-semibold border transition whitespace-nowrap ${
+            i === idx
+              ? 'bg-gold-500 text-voidbg border-gold-400'
+              : 'bg-voidbg text-slate-400 border-slate-800 hover:text-slate-100'
+          }`;
+        }
+      });
+
+      const dotsEl = document.getElementById('slide-dots');
+      Array.from(dotsEl.children).forEach((dot, i) => {
+        dot.className = `w-2.5 h-2.5 rounded-full transition ${i === idx ? 'bg-gold-400 scale-110' : 'bg-slate-700 hover:bg-slate-500'}`;
+      });
+
+      document.getElementById('btn-prev-slide').disabled = idx === 0;
+      document.getElementById('btn-next-slide').textContent = idx === total - 1 ? 'Kembali ke Slide 1 ↺' : 'Slide Berikutnya →';
+
+      const bodyEl = document.getElementById('slide-body');
+      const specialSlideTableHtml = item.showSpecialTable ? `
+        <div class="bg-voidbg/80 border border-gold-400/30 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-gold-300 font-bold">Tabel Sudut Istimewa (6 Fungsi)</span>
+            <span class="text-[10px] font-mono text-slate-400">0° – 90°</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-[11px] sm:text-xs font-mono text-center">
+              <thead class="bg-elevated text-gold-300 border-b border-slate-800">
+                <tr>
+                  <th class="py-1.5 px-2 text-left">Fungsi</th>
+                  <th class="py-1.5 px-2">0°</th>
+                  <th class="py-1.5 px-2">30°</th>
+                  <th class="py-1.5 px-2">45°</th>
+                  <th class="py-1.5 px-2">60°</th>
+                  <th class="py-1.5 px-2">90°</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 bg-voidbg/70 text-slate-200">
+                <tr>
+                  <td class="py-1.5 px-2 text-left font-bold text-ice-300">\(\sin\)</td>
+                  <td>\(0\)</td><td>\(\frac{1}{2}\)</td><td>\(\frac{1}{2}\sqrt{2}\)</td><td>\(\frac{1}{2}\sqrt{3}\)</td><td>\(1\)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2 text-left font-bold text-mint-300">\(\cos\)</td>
+                  <td>\(1\)</td><td>\(\frac{1}{2}\sqrt{3}\)</td><td>\(\frac{1}{2}\sqrt{2}\)</td><td>\(\frac{1}{2}\)</td><td>\(0\)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2 text-left font-bold text-gold-300">\(\tan\)</td>
+                  <td>\(0\)</td><td>\(\frac{1}{3}\sqrt{3}\)</td><td>\(1\)</td><td>\(\sqrt{3}\)</td><td class="text-coral-300 font-bold">\(\infty\)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2 text-left font-bold text-royal-300">\(\csc\)</td>
+                  <td class="text-coral-300 font-bold">\(\infty\)</td><td>\(2\)</td><td>\(\sqrt{2}\)</td><td>\(\frac{2}{3}\sqrt{3}\)</td><td>\(1\)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2 text-left font-bold text-ice-300">\(\sec\)</td>
+                  <td>\(1\)</td><td>\(\frac{2}{3}\sqrt{3}\)</td><td>\(\sqrt{2}\)</td><td>\(2\)</td><td class="text-coral-300 font-bold">\(\infty\)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-2 text-left font-bold text-mint-300">\(\cot\)</td>
+                  <td class="text-coral-300 font-bold">\(\infty\)</td><td>\(\sqrt{3}\)</td><td>\(1\)</td><td>\(\frac{1}{3}\sqrt{3}\)</td><td>\(0\)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : '';
+
+      bodyEl.innerHTML = `
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-voidbg/75 border border-royal-400/25 rounded-2xl p-5 space-y-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-royal-300 font-bold">Konsep &amp; Ringkasan</span>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${item.description}</p>
+          </div>
+          ${specialSlideTableHtml}
+          <div class="bg-voidbg/75 border border-mint-300/25 rounded-2xl p-5 space-y-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-mint-300 font-bold">Contoh Penerapan Soal</span>
+            <p class="text-sm text-slate-100 font-medium">${item.examples[0].q}</p>
+            <p class="text-xs text-slate-400 leading-relaxed pt-1">&rarr; ${item.examples[0].steps.join(' ')}</p>
+          </div>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          ${item.formulas.map(f => `
+            <div class="gold-formula-card rounded-2xl p-4 flex flex-col justify-between space-y-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-bold">${f.label}</span>
+              <div class="font-mono text-xs sm:text-sm text-slate-100 whitespace-pre-line leading-relaxed">${f.expr}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      typesetMath([document.getElementById('presentation-stage')]);
+    }
+
+    function nextSlide() {
+      if (currentSlideIdx < curriculumData.length - 1) {
+        renderSlide(currentSlideIdx + 1);
+      } else {
+        renderSlide(0);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIdx > 0) {
+        renderSlide(currentSlideIdx - 1);
+      }
+    }
+
+    function goToSlide(idx) {
+      renderSlide(idx);
+    }
+
+    function toggleSlideFullscreen() {
+      const stage = document.getElementById('presentation-stage');
+      if (!document.fullscreenElement) {
+        if (stage.requestFullscreen) {
+          stage.requestFullscreen().catch(() => {});
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    }
+
+    // Keyboard arrow navigation when on Slide PPT tab
+    window.addEventListener('keydown', (e) => {
+      if (activeMainTab !== 'slide') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // =========================================================================
+    // 3. LAB KALKULATOR: 5 INTERACTIVE SIMULATIONS
+    // =========================================================================
+
+    // --- SIM 1: Degree <-> Radian & DMS (Bab 1) ---
+    function setQuickAngle(deg) {
+      document.getElementById('sim1-deg').value = deg;
+      convertFromDeg();
+    }
+
+    function formatDMS(degVal) {
+      const sign = degVal < 0 ? '-' : '';
+      const absDeg = Math.abs(degVal);
+      const d = Math.floor(absDeg);
+      const remMin = (absDeg - d) * 60;
+      const m = Math.floor(remMin);
+      const s = ((remMin - m) * 60).toFixed(1);
+      const mStr = String(m).padStart(2, '0');
+      const sStr = String(s).padStart(4, '0');
+      return `${sign}${d}&deg; ${mStr}&prime; ${sStr}&Prime;`;
+    }
+
+    function piRatioLabel(degVal) {
+      const common = [
+        { d: 0, lbl: "0 rad" },
+        { d: 30, lbl: "&pi;/6 rad" },
+        { d: 45, lbl: "&pi;/4 rad" },
+        { d: 60, lbl: "&pi;/3 rad" },
+        { d: 90, lbl: "&pi;/2 rad" },
+        { d: 120, lbl: "2&pi;/3 rad" },
+        { d: 135, lbl: "3&pi;/4 rad" },
+        { d: 150, lbl: "5&pi;/6 rad" },
+        { d: 180, lbl: "&pi; rad" },
+        { d: 270, lbl: "3&pi;/2 rad" },
+        { d: 360, lbl: "2&pi; rad" }
+      ];
+      const match = common.find(c => Math.abs(c.d - degVal) < 0.001);
+      if (match) return `Bentuk &pi;: ${match.lbl}`;
+      const coeff = (degVal / 180).toFixed(3);
+      return `Bentuk &pi;: ${coeff}&pi; rad`;
+    }
+
+    function convertFromDeg() {
+      const deg = parseFloat(document.getElementById('sim1-deg').value) || 0;
+      const rad = (deg * Math.PI) / 180;
+      document.getElementById('sim1-rad').value = Number(rad.toFixed(4));
+      document.getElementById('sim1-dms').innerHTML = formatDMS(deg);
+      document.getElementById('sim1-pi-fraction').innerHTML = piRatioLabel(deg);
+    }
+
+    function convertFromRad() {
+      const rad = parseFloat(document.getElementById('sim1-rad').value) || 0;
+      const deg = (rad * 180) / Math.PI;
+      document.getElementById('sim1-deg').value = Number(deg.toFixed(4));
+      document.getElementById('sim1-dms').innerHTML = formatDMS(deg);
+      document.getElementById('sim1-pi-fraction').innerHTML = piRatioLabel(deg);
+    }
+
+    // --- SIM 2: 6 Trig Functions Graph (Bab 3) ---
+    let sim2Fn = 'sin';
+    let sim2Unit = 'deg';
+
+    function setSim2Func(fn) {
+      sim2Fn = fn;
+      document.querySelectorAll('.s2-fn-btn').forEach(b => {
+        if (b.dataset.s2fn === fn) {
+          b.className = "s2-fn-btn py-2 rounded-xl font-mono text-xs font-bold border border-gold-400/50 bg-gold-400/20 text-gold-300";
+        } else {
+          b.className = "s2-fn-btn py-2 rounded-xl font-mono text-xs font-bold border border-slate-700 bg-surface text-slate-300";
+        }
+      });
+      updateSim2Graph();
+    }
+
+    function setSim2Unit(u) {
+      sim2Unit = u;
+      const bDeg = document.getElementById('sim2-unit-deg');
+      const bRad = document.getElementById('sim2-unit-rad');
+      if (u === 'deg') {
+        bDeg.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-400 text-voidbg transition";
+        bRad.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition";
+      } else {
+        bRad.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-400 text-voidbg transition";
+        bDeg.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition";
+      }
+      updateSim2Graph();
+    }
+
+    function updateSim2Graph() {
+      const A = parseFloat(document.getElementById('sim2-amp').value) || 1;
+      const k = parseFloat(document.getElementById('sim2-freq').value) || 1;
+
+      document.getElementById('sim2-amp-val').textContent = A.toFixed(1);
+      document.getElementById('sim2-freq-val').textContent = k.toFixed(1);
+      document.getElementById('sim2-eq').innerHTML = `\\(y = ${A} \\cdot \\${sim2Fn}(${k}x)\\)`; typesetMath([document.getElementById('sim2-eq')]);
+
+      const basePeriod = (sim2Fn === 'tan' || sim2Fn === 'cot') ? 180 : 360;
+      const pDeg = basePeriod / k;
+      document.getElementById('sim2-info').innerHTML = sim2Unit === 'deg'
+        ? `Periode: ${pDeg.toFixed(0)}&deg; | Amplitudo/Skala: ${A}`
+        : `Periode: ${(pDeg / 180).toFixed(2)}&pi; rad | Amplitudo/Skala: ${A}`;
+
+      const canvas = document.getElementById('sim2Canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      const padL = 42, padR = 20, padT = 20, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const midY = padT + plotH / 2;
+      const yMax = 4;
+      const yScale = (plotH / 2) / yMax;
+
+      ctx.fillStyle = '#090b10';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.font = '11px JetBrains Mono';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let yv = -3; yv <= 3; yv++) {
+        const py = midY - yv * yScale;
+        ctx.strokeStyle = yv === 0 ? '#475569' : '#1b2234';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, py);
+        ctx.lineTo(W - padR, py);
+        ctx.stroke();
+
+        ctx.fillStyle = yv === 0 ? '#cbd5e1' : '#64748b';
+        ctx.fillText(String(yv), padL - 7, py);
+      }
+
+      const radLabels = ['0', 'π/4', 'π/2', '3π/4', 'π', '5π/4', '3π/2', '7π/4', '2π'];
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (let i = 0; i <= 8; i++) {
+        const deg = i * 45;
+        const px = padL + (deg / 360) * plotW;
+        ctx.strokeStyle = i === 0 ? '#475569' : '#1b2234';
+        ctx.beginPath();
+        ctx.moveTo(px, padT);
+        ctx.lineTo(px, H - padB);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(sim2Unit === 'deg' ? `${deg}°` : radLabels[i], px, H - padB + 7);
+      }
+
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      let penDown = false;
+      const steps = 500;
+
+      for (let s = 0; s <= steps; s++) {
+        const deg = (s / steps) * 360;
+        const rad = (k * deg * Math.PI) / 180;
+        let val = 0;
+        let asymp = false;
+
+        if (sim2Fn === 'sin') val = A * Math.sin(rad);
+        else if (sim2Fn === 'cos') val = A * Math.cos(rad);
+        else if (sim2Fn === 'tan') {
+          if (Math.abs(Math.cos(rad)) < 0.035) asymp = true;
+          else val = A * Math.tan(rad);
+        } else if (sim2Fn === 'csc') {
+          if (Math.abs(Math.sin(rad)) < 0.035) asymp = true;
+          else val = A / Math.sin(rad);
+        } else if (sim2Fn === 'sec') {
+          if (Math.abs(Math.cos(rad)) < 0.035) asymp = true;
+          else val = A / Math.cos(rad);
+        } else if (sim2Fn === 'cot') {
+          if (Math.abs(Math.sin(rad)) < 0.035) asymp = true;
+          else val = A * (Math.cos(rad) / Math.sin(rad));
+        }
+
+        const px = padL + (deg / 360) * plotW;
+        const py = midY - val * yScale;
+
+        if (asymp || Math.abs(val) > yMax + 0.4) {
+          penDown = false;
+        } else {
+          if (!penDown) {
+            ctx.moveTo(px, py);
+            penDown = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+        }
+      }
+      ctx.stroke();
+    }
+
+    // --- SIM 3: Triangle Law Calculator (Bab 5) ---
+    let sim3Mode = 'sas';
+
+    function setSim3Mode(mode) {
+      sim3Mode = mode;
+      const bSas = document.getElementById('sim3-btn-sas');
+      const bAsa = document.getElementById('sim3-btn-asa');
+      const fSas = document.getElementById('sim3-inputs-sas');
+      const fAsa = document.getElementById('sim3-inputs-asa');
+
+      if (mode === 'sas') {
+        bSas.className = "py-1.5 rounded-lg text-xs font-semibold bg-mint-300 text-voidbg transition";
+        bAsa.className = "py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition";
+        fSas.classList.remove('hidden'); fSas.classList.add('grid');
+        fAsa.classList.add('hidden'); fAsa.classList.remove('grid');
+      } else {
+        bAsa.className = "py-1.5 rounded-lg text-xs font-semibold bg-mint-300 text-voidbg transition";
+        bSas.className = "py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition";
+        fAsa.classList.remove('hidden'); fAsa.classList.add('grid');
+        fSas.classList.add('hidden'); fSas.classList.remove('grid');
+      }
+      calculateSim3();
+    }
+
+    function calculateSim3() {
+      let a = 0, b = 0, c = 0, A = 0, B = 0, C = 0, area = 0;
+
+      if (sim3Mode === 'sas') {
+        b = parseFloat(document.getElementById('sim3-b').value) || 0;
+        A = parseFloat(document.getElementById('sim3-A').value) || 0;
+        c = parseFloat(document.getElementById('sim3-c').value) || 0;
+        if (b <= 0 || c <= 0 || A <= 0 || A >= 180) return;
+
+        const Ar = (A * Math.PI) / 180;
+        a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(Ar));
+        const cosB = Math.max(-1, Math.min(1, (a * a + c * c - b * b) / (2 * a * c)));
+        B = (Math.acos(cosB) * 180) / Math.PI;
+        C = 180 - A - B;
+        area = 0.5 * b * c * Math.sin(Ar);
+      } else {
+        A = parseFloat(document.getElementById('sim3-asa-A').value) || 0;
+        c = parseFloat(document.getElementById('sim3-asa-c').value) || 0;
+        B = parseFloat(document.getElementById('sim3-asa-B').value) || 0;
+        if (A <= 0 || B <= 0 || A + B >= 179 || c <= 0) return;
+
+        C = 180 - A - B;
+        const Ar = (A * Math.PI) / 180;
+        const Br = (B * Math.PI) / 180;
+        const Cr = (C * Math.PI) / 180;
+        a = (c * Math.sin(Ar)) / Math.sin(Cr);
+        b = (c * Math.sin(Br)) / Math.sin(Cr);
+        area = 0.5 * a * c * Math.sin(Br);
+      }
+
+      document.getElementById('sim3-res-sides').textContent = `${a.toFixed(2)}, ${b.toFixed(2)}, ${c.toFixed(2)}`;
+      document.getElementById('sim3-res-angles').innerHTML = `${A.toFixed(1)}&deg;, ${B.toFixed(1)}&deg;, ${C.toFixed(1)}&deg;`;
+      document.getElementById('sim3-res-area').innerHTML = `${area.toFixed(2)} satuan&sup2;`;
+
+      const canvas = document.getElementById('sim3Canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      ctx.fillStyle = '#090b10';
+      ctx.fillRect(0, 0, W, H);
+
+      const Ar = (A * Math.PI) / 180;
+      const pA = { x: 0, y: 0 };
+      const pB = { x: c, y: 0 };
+      const pC = { x: b * Math.cos(Ar), y: b * Math.sin(Ar) };
+
+      const minX = Math.min(pA.x, pB.x, pC.x);
+      const maxX = Math.max(pA.x, pB.x, pC.x);
+      const minY = Math.min(pA.y, pB.y, pC.y);
+      const maxY = Math.max(pA.y, pB.y, pC.y);
+
+      const scale = Math.min((W - 80) / (maxX - minX || 1), (H - 58) / (maxY - minY || 1));
+      const ox = (W - (maxX - minX) * scale) / 2 - minX * scale;
+      const oy = H - 24;
+
+      const sA = { x: ox + pA.x * scale, y: oy - pA.y * scale };
+      const sB = { x: ox + pB.x * scale, y: oy - pB.y * scale };
+      const sC = { x: ox + pC.x * scale, y: oy - pC.y * scale };
+
+      ctx.fillStyle = 'rgba(110, 231, 183, 0.14)';
+      ctx.strokeStyle = '#6ee7b7';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(sA.x, sA.y);
+      ctx.lineTo(sB.x, sB.y);
+      ctx.lineTo(sC.x, sC.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 11px JetBrains Mono';
+      ctx.fillText(`A(${A.toFixed(0)}°)`, sA.x - 16, sA.y + 14);
+      ctx.fillText(`B(${B.toFixed(0)}°)`, sB.x - 10, sB.y + 14);
+      ctx.fillText(`C(${C.toFixed(0)}°)`, sC.x - 12, sC.y - 7);
+    }
+
+    // --- SIM 4: Cartesian <-> Polar Converter (Bab 6) ---
+    let sim4Mode = 'cart2pol';
+
+    function setSim4Mode(m) {
+      sim4Mode = m;
+      const bC2P = document.getElementById('sim4-btn-c2p');
+      const bP2C = document.getElementById('sim4-btn-p2c');
+      const fC2P = document.getElementById('sim4-inputs-c2p');
+      const fP2C = document.getElementById('sim4-inputs-p2c');
+
+      if (m === 'cart2pol') {
+        bC2P.className = "py-1.5 rounded-lg text-xs font-semibold bg-ice-300 text-voidbg transition";
+        bP2C.className = "py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition";
+        fC2P.classList.remove('hidden'); fC2P.classList.add('grid');
+        fP2C.classList.add('hidden'); fP2C.classList.remove('grid');
+      } else {
+        bP2C.className = "py-1.5 rounded-lg text-xs font-semibold bg-ice-300 text-voidbg transition";
+        bC2P.className = "py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-100 transition";
+        fP2C.classList.remove('hidden'); fP2C.classList.add('grid');
+        fC2P.classList.add('hidden'); fC2P.classList.remove('grid');
+      }
+      calculateSim4();
+    }
+
+    function calculateSim4() {
+      let x = 0, y = 0, r = 0, alpha = 0;
+
+      if (sim4Mode === 'cart2pol') {
+        x = parseFloat(document.getElementById('sim4-x').value) || 0;
+        y = parseFloat(document.getElementById('sim4-y').value) || 0;
+        r = Math.sqrt(x * x + y * y);
+        alpha = (Math.atan2(y, x) * 180) / Math.PI;
+        if (alpha < 0) alpha += 360;
+      } else {
+        r = Math.max(0, parseFloat(document.getElementById('sim4-r').value) || 0);
+        alpha = parseFloat(document.getElementById('sim4-alpha').value) || 0;
+        const rad = (alpha * Math.PI) / 180;
+        x = r * Math.cos(rad);
+        y = r * Math.sin(rad);
+      }
+
+      document.getElementById('sim4-res-cart').textContent = `(${x.toFixed(2)}, ${y.toFixed(2)})`;
+      document.getElementById('sim4-res-polar').innerHTML = `(${r.toFixed(2)}, ${alpha.toFixed(1)}&deg;)`;
+
+      let quad = "Titik Asal (0,0)";
+      if (x > 0 && y > 0) quad = "Kuadran I";
+      else if (x < 0 && y > 0) quad = "Kuadran II";
+      else if (x < 0 && y < 0) quad = "Kuadran III";
+      else if (x > 0 && y < 0) quad = "Kuadran IV";
+      else if (Math.abs(x) < 1e-6 && Math.abs(y) > 1e-6) quad = "Sumbu Y";
+      else if (Math.abs(y) < 1e-6 && Math.abs(x) > 1e-6) quad = "Sumbu X";
+      document.getElementById('sim4-res-quad').textContent = quad;
+
+      const canvas = document.getElementById('sim4Canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      const cx = W / 2, cy = H / 2;
+      ctx.fillStyle = '#090b10';
+      ctx.fillRect(0, 0, W, H);
+
+      const maxVal = Math.max(5, Math.ceil(Math.max(Math.abs(x), Math.abs(y), r) * 1.25));
+      const scale = (Math.min(W, H) * 0.4) / maxVal;
+
+      ctx.strokeStyle = '#1b2234';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * scale, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#334155';
+      ctx.beginPath();
+      ctx.moveTo(14, cy); ctx.lineTo(W - 14, cy);
+      ctx.moveTo(cx, 14); ctx.lineTo(cx, H - 14);
+      ctx.stroke();
+
+      const px = cx + x * scale;
+      const py = cy - y * scale;
+
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      ctx.fillStyle = '#93c5fd';
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 11px JetBrains Mono';
+      ctx.fillText(`P(${x.toFixed(1)}, ${y.toFixed(1)})`, px + 7, py - 7);
+    }
+
+    // --- SIM 5: Elevation Angle Simulation (Bab 10) ---
+    function calculateSim5() {
+      const d = parseFloat(document.getElementById('sim5-dist').value) || 25;
+      const elev = parseFloat(document.getElementById('sim5-elev').value) || 45;
+      const eye = parseFloat(document.getElementById('sim5-eye').value) || 1.6;
+
+      document.getElementById('sim5-dist-val').textContent = `${d} m`;
+      document.getElementById('sim5-elev-val').innerHTML = `${elev}&deg;`;
+      document.getElementById('sim5-eye-val').textContent = `${eye.toFixed(1)} m`;
+
+      const rad = (elev * Math.PI) / 180;
+      const deltaH = d * Math.tan(rad);
+      const totalH = deltaH + eye;
+
+      document.getElementById('sim5-formula').innerHTML = `\\(\\Delta h = ${d} \\cdot \\tan(${elev}^\\circ) = ${deltaH.toFixed(2)}\\text{ m} + ${eye.toFixed(1)}\\text{ m}\\)`; typesetMath([document.getElementById('sim5-formula')]);
+      document.getElementById('sim5-result').textContent = `Tinggi Total: ${totalH.toFixed(2)} m`;
+
+      const canvas = document.getElementById('sim5Canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      ctx.fillStyle = '#090b10';
+      ctx.fillRect(0, 0, W, H);
+
+      const groundY = H - 30;
+      const leftX = 56;
+      const towerX = W - 75;
+      const spanW = towerX - leftX;
+      const ratioH = Math.min(H - 70, (deltaH / Math.max(10, d)) * spanW * 0.65 + 24);
+      const eyePx = Math.min(45, (eye / Math.max(10, totalH)) * ratioH + 8);
+
+      // Ground
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(20, groundY);
+      ctx.lineTo(W - 20, groundY);
+      ctx.stroke();
+
+      // Tower / Building
+      const topY = groundY - ratioH - eyePx;
+      ctx.fillStyle = 'rgba(139, 92, 246, 0.2)';
+      ctx.strokeStyle = '#a78bfa';
+      ctx.lineWidth = 2;
+      ctx.fillRect(towerX - 14, topY, 28, ratioH + eyePx);
+      ctx.strokeRect(towerX - 14, topY, 28, ratioH + eyePx);
+
+      // Observer line & sight line
+      const eyeY = groundY - eyePx;
+      ctx.strokeStyle = '#64748b';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(leftX, eyeY);
+      ctx.lineTo(towerX - 14, eyeY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Line of sight to top
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(leftX, eyeY);
+      ctx.lineTo(towerX - 14, topY);
+      ctx.stroke();
+
+      // Observer dot
+      ctx.fillStyle = '#60a5fa';
+      ctx.beginPath();
+      ctx.arc(leftX, eyeY, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 11px JetBrains Mono';
+      ctx.fillText(`θ=${elev}°`, leftX + 26, eyeY - 6);
+      ctx.fillText(`h=${totalH.toFixed(1)}m`, towerX - 24, topY - 8);
+      ctx.fillText(`d=${d}m`, (leftX + towerX) / 2 - 14, groundY + 16);
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE QUIZ (10 CORE QUESTIONS: 1 PER CHAPTER BAB 1–10)
+    // =========================================================================
+    const coreQuizBank = [
+      {
+        bab: 1,
+        question: "Besar sudut \\(120^\\circ\\) jika dinyatakan ke dalam satuan radian adalah ...",
+        options: ["\\(\\dfrac{\\pi}{3}\\text{ rad}\\)", "\\(\\dfrac{2\\pi}{3}\\text{ rad}\\)", "\\(\\dfrac{3\\pi}{4}\\text{ rad}\\)", "\\(\\dfrac{4\\pi}{3}\\text{ rad}\\)"],
+        correct: 1,
+        explanation: "\\(120^\\circ = 120 \\times \\dfrac{\\pi}{180} = \\dfrac{120\\pi}{180} = \\dfrac{2\\pi}{3}\\text{ rad}\\)."
+      },
+      {
+        bab: 2,
+        question: "Pada segitiga siku-siku, jika \\(\\sin\\alpha = \\dfrac{3}{5}\\) dan \\(\\alpha\\) sudut lancip, maka nilai \\(\\tan\\alpha\\) adalah ...",
+        options: ["\\(\\dfrac{3}{4}\\)", "\\(\\dfrac{4}{3}\\)", "\\(\\dfrac{4}{5}\\)", "\\(\\dfrac{5}{4}\\)"],
+        correct: 0,
+        explanation: "Sisi depan \\(= 3\\), miring \\(= 5\\), maka samping \\(= \\sqrt{5^2 - 3^2} = 4\\). Jadi \\(\\tan\\alpha = \\dfrac{\\text{depan}}{\\text{samping}} = \\dfrac{3}{4}\\)."
+      },
+      {
+        bab: 3,
+        question: "Periode dari fungsi trigonometri \\(y = 2\\sin(4x)\\) adalah ...",
+        options: ["\\(45^\\circ\\)", "\\(90^\\circ\\)", "\\(180^\\circ\\)", "\\(360^\\circ\\)"],
+        correct: 1,
+        explanation: "Periode fungsi sinus adalah \\(T = \\dfrac{360^\\circ}{k}\\). Dengan \\(k = 4\\), periode \\(= \\dfrac{360^\\circ}{4} = 90^\\circ\\)."
+      },
+      {
+        bab: 4,
+        question: "Nilai dari \\(\\sin^2(35^\\circ) + \\cos^2(35^\\circ)\\) adalah ...",
+        options: ["\\(0\\)", "\\(\\dfrac{1}{2}\\)", "\\(1\\)", "\\(2\\)"],
+        correct: 2,
+        explanation: "Berdasarkan identitas Pythagoras utama \\(\\sin^2\\theta + \\cos^2\\theta = 1\\) untuk setiap sudut \\(\\theta\\), hasilnya adalah \\(1\\)."
+      },
+      {
+        bab: 5,
+        question: "Pada segitiga \\(ABC\\) diketahui \\(b = 4\\text{ cm}\\), \\(c = 6\\text{ cm}\\), dan \\(\\angle A = 60^\\circ\\). Luas segitiga \\(ABC\\) adalah ...",
+        options: ["\\(6\\text{ cm}^2\\)", "\\(6\\sqrt{3}\\text{ cm}^2\\)", "\\(12\\text{ cm}^2\\)", "\\(12\\sqrt{3}\\text{ cm}^2\\)"],
+        correct: 1,
+        explanation: "\\(L = \\dfrac{1}{2} \\cdot b \\cdot c \\cdot \\sin A = \\dfrac{1}{2} \\cdot 4 \\cdot 6 \\cdot \\sin 60^\\circ = 12 \\cdot \\left(\\dfrac{1}{2}\\sqrt{3}\\right) = 6\\sqrt{3}\\text{ cm}^2\\)."
+      },
+      {
+        bab: 6,
+        question: "Koordinat kutub titik \\(P(2, 2\\sqrt{3})\\) berada di kuadran dan memiliki nilai \\(r\\) sebesar ...",
+        options: ["Kuadran I, \\(r = 4\\)", "Kuadran II, \\(r = 4\\)", "Kuadran I, \\(r = 2\\sqrt{2}\\)", "Kuadran IV, \\(r = 4\\)"],
+        correct: 0,
+        explanation: "Karena \\(x = 2 > 0\\) dan \\(y = 2\\sqrt{3} > 0\\), titik berada di Kuadran I. Jari-jari \\(r = \\sqrt{2^2 + (2\\sqrt{3})^2} = \\sqrt{4 + 12} = \\sqrt{16} = 4\\)."
+      },
+      {
+        bab: 7,
+        question: "Nilai dari \\(2\\sin 22{,}5^\\circ\\cos 22{,}5^\\circ\\) adalah ...",
+        options: ["\\(\\dfrac{1}{2}\\)", "\\(\\dfrac{1}{2}\\sqrt{2}\\)", "\\(\\dfrac{1}{2}\\sqrt{3}\\)", "\\(1\\)"],
+        correct: 1,
+        explanation: "Gunakan rumus sudut rangkap: \\(2\\sin\\alpha\\cos\\alpha = \\sin(2\\alpha) = \\sin(2 \\times 22{,}5^\\circ) = \\sin 45^\\circ = \\dfrac{1}{2}\\sqrt{2}\\)."
+      },
+      {
+        bab: 8,
+        question: "Himpunan penyelesaian dari \\(\\cos x = \\dfrac{1}{2}\\) untuk \\(0^\\circ \\le x \\le 360^\\circ\\) adalah ...",
+        options: ["\\(\\{30^\\circ, 330^\\circ\\}\\)", "\\(\\{60^\\circ, 300^\\circ\\}\\)", "\\(\\{60^\\circ, 120^\\circ\\}\\)", "\\(\\{120^\\circ, 240^\\circ\\}\\)"],
+        correct: 1,
+        explanation: "\\(\\cos x = \\cos 60^\\circ\\), sehingga \\(x = 60^\\circ\\) atau \\(x = 360^\\circ - 60^\\circ = 300^\\circ\\) pada interval \\(0^\\circ \\le x \\le 360^\\circ\\)."
+      },
+      {
+        bab: 9,
+        question: "Nilai dari \\(\\lim_{x \\to 0} \\dfrac{\\tan(6x)}{3x}\\) adalah ...",
+        options: ["\\(\\dfrac{1}{2}\\)", "\\(1\\)", "\\(2\\)", "\\(3\\)"],
+        correct: 2,
+        explanation: "Menurut teorema limit dasar trigonometri, \\(\\lim_{x \\to 0} \\dfrac{\\tan(ax)}{bx} = \\dfrac{a}{b} = \\dfrac{6}{3} = 2\\)."
+      },
+      {
+        bab: 10,
+        question: "Seorang pengamat berdiri \\(20\\text{ m}\\) dari kaki gedung dan melihat puncak gedung dengan sudut elevasi \\(45^\\circ\\). Jika tinggi mata pengamat \\(1{,}5\\text{ m}\\), tinggi gedung adalah ...",
+        options: ["\\(20\\text{ m}\\)", "\\(21{,}5\\text{ m}\\)", "\\(18{,}5\\text{ m}\\)", "\\(20\\sqrt{2}\\text{ m}\\)"],
+        correct: 1,
+        explanation: "\\(\\Delta h = 20 \\cdot \\tan 45^\\circ = 20 \\times 1 = 20\\text{ m}\\). Tinggi total gedung \\(= 20 + 1{,}5 = 21{,}5\\text{ m}\\)."
+      }
+    ];
+
+    let activeQuizList = [...coreQuizBank];
+    let quizIdx = 0;
+    let quizAnswersMap = {}; // key: item.bab -> chosen option index
+
+    function setQuizPackage(pkg) {
+      const bFull = document.getElementById('pkg-full');
+      const bSantai = document.getElementById('pkg-santai');
+      document.getElementById('quiz-chapter-filter').value = 'all';
+
+      if (pkg === 'full') {
+        bFull.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold-500 text-voidbg transition";
+        bSantai.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-gold-300 border border-slate-700 transition";
+        activeQuizList = [...coreQuizBank];
+      } else {
+        bSantai.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold-500 text-voidbg transition";
+        bFull.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-gold-300 border border-slate-700 transition";
+        // 5 representative questions (Bab 1, 3, 5, 8, 10)
+        activeQuizList = coreQuizBank.filter(q => [1, 3, 5, 8, 10].includes(q.bab));
+      }
+
+      quizIdx = 0;
+      document.getElementById('quiz-certificate-box').classList.add('hidden');
+      document.getElementById('quiz-active-box').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function applyChapterFilter(val) {
+      const bFull = document.getElementById('pkg-full');
+      const bSantai = document.getElementById('pkg-santai');
+      bSantai.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-gold-300 border border-slate-700 transition";
+      bFull.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold-500 text-voidbg transition";
+
+      if (val === 'all') {
+        activeQuizList = [...coreQuizBank];
+      } else {
+        const babNum = parseInt(val, 10);
+        activeQuizList = coreQuizBank.filter(q => q.bab === babNum);
+      }
+
+      quizIdx = 0;
+      document.getElementById('quiz-certificate-box').classList.add('hidden');
+      document.getElementById('quiz-active-box').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const total = activeQuizList.length;
+      if (total === 0) return;
+
+      const item = activeQuizList[quizIdx];
+      const maxScore = total * 10;
+
+      let currentScore = 0;
+      activeQuizList.forEach(q => {
+        if (quizAnswersMap[q.bab] === q.correct) currentScore += 10;
+      });
+
+      document.getElementById('quiz-score-text').textContent = `${currentScore} / ${maxScore}`;
+      document.getElementById('quiz-step-label').textContent = `Soal ${quizIdx + 1} dari ${total}`;
+      document.getElementById('quiz-bab-label').textContent = `Bab ${item.bab}`;
+      document.getElementById('quiz-progress-fill').style.width = `${((quizIdx + 1) / total) * 100}%`;
+      document.getElementById('quiz-q-text').innerHTML = `<span class="font-mono text-gold-400 mr-2">[Bab ${item.bab}]</span> ${item.question}`;
+
+      const selectedOpt = quizAnswersMap[item.bab] !== undefined ? quizAnswersMap[item.bab] : null;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optsEl = document.getElementById('quiz-options-list');
+      optsEl.innerHTML = item.options.map((opt, idx) => {
+        let cardCls = "bg-surface/80 border-slate-700/80 text-slate-200 hover:border-gold-400/50 hover:bg-elevated";
+        let badgeCls = "bg-voidbg text-slate-400 border-slate-700";
+
+        if (selectedOpt !== null) {
+          if (idx === item.correct) {
+            cardCls = "bg-mint-300/15 border-mint-300 text-slate-100";
+            badgeCls = "bg-mint-300 text-voidbg border-mint-300 font-bold";
+          } else if (idx === selectedOpt && selectedOpt !== item.correct) {
+            cardCls = "bg-coral-300/15 border-coral-300 text-slate-200";
+            badgeCls = "bg-coral-300 text-voidbg border-coral-300 font-bold";
+          } else {
+            cardCls = "bg-voidbg/50 border-slate-800/80 text-slate-500 opacity-65";
+          }
+        }
+
+        return `
+          <button onclick="chooseQuizOption(${idx})" ${selectedOpt !== null ? 'disabled' : ''}
+            class="w-full text-left p-4 rounded-xl border transition-all flex items-center gap-3.5 ${cardCls}">
+            <span class="w-7 h-7 rounded-lg border flex items-center justify-center font-mono text-xs shrink-0 ${badgeCls}">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const expCard = document.getElementById('quiz-exp-card');
+      if (selectedOpt !== null) {
+        expCard.classList.remove('hidden');
+        const isRight = selectedOpt === item.correct;
+        expCard.className = `rounded-2xl p-4 sm:p-5 border space-y-1.5 ${
+          isRight ? 'bg-mint-300/10 border-mint-300/35' : 'bg-coral-300/10 border-coral-300/35'
+        }`;
+        const pill = document.getElementById('quiz-status-pill');
+        pill.textContent = isRight ? '✓ Benar (+10 Poin)' : '✕ Belum Tepat';
+        pill.className = `px-2.5 py-0.5 rounded-md text-xs font-bold uppercase ${
+          isRight ? 'bg-mint-300 text-voidbg' : 'bg-coral-300 text-voidbg'
+        }`;
+        document.getElementById('quiz-exp-body').innerHTML = item.explanation;
+      } else {
+        expCard.classList.add('hidden');
+      }
+
+      document.getElementById('quiz-prev-btn').disabled = quizIdx === 0;
+      document.getElementById('quiz-next-btn').textContent =
+        quizIdx === total - 1 ? 'Lihat Sertifikat Hasil 🏆' : 'Soal Berikutnya →';
+      typesetMath([document.getElementById('view-kuis')]);
+    }
+
+    function chooseQuizOption(optIdx) {
+      const item = activeQuizList[quizIdx];
+      if (quizAnswersMap[item.bab] !== undefined) return;
+      quizAnswersMap[item.bab] = optIdx;
+      renderQuizQuestion();
+    }
+
+    function nextQuizQ() {
+      if (quizIdx < activeQuizList.length - 1) {
+        quizIdx++;
+        renderQuizQuestion();
+      } else {
+        openCertificateView();
+      }
+    }
+
+    function prevQuizQ() {
+      if (quizIdx > 0) {
+        quizIdx--;
+        renderQuizQuestion();
+      }
+    }
+
+    function openCertificateView() {
+      document.getElementById('quiz-active-box').classList.add('hidden');
+      document.getElementById('quiz-certificate-box').classList.remove('hidden');
+
+      const total = activeQuizList.length;
+      const maxScore = total * 10;
+      let score = 0;
+      activeQuizList.forEach(q => {
+        if (quizAnswersMap[q.bab] === q.correct) score += 10;
+      });
+
+      const pct = Math.round((score / maxScore) * 100);
+      let predicate = "Cukup Baik";
+      if (pct >= 85) predicate = "Sangat Memuaskan (A)";
+      else if (pct >= 70) predicate = "Baik (B)";
+
+      document.getElementById('cert-score-val').textContent = `${score} / ${maxScore}`;
+      document.getElementById('cert-pct-val').textContent = `${pct}%`;
+      document.getElementById('cert-grade-val').textContent = predicate;
+    }
+
+    function resetQuizSession() {
+      quizAnswersMap = {};
+      quizIdx = 0;
+      document.getElementById('quiz-certificate-box').classList.add('hidden');
+      document.getElementById('quiz-active-box').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & RESPONSIVE RESIZE REDRAW
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initMateriTab();
+      initSlideDeck();
+      convertFromDeg();
+      updateSim2Graph();
+      calculateSim3();
+      calculateSim4();
+      calculateSim5();
+      renderQuizQuestion();
+      typesetMath();
+    });
+
+    window.addEventListener('resize', () => {
+      if (activeMainTab === 'lab') {
+        updateSim2Graph();
+        calculateSim3();
+        calculateSim4();
+        calculateSim5();
+      }
+    });
+  </script>
+</body>
+</html>
